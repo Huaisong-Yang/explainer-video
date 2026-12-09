@@ -1,10 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hant">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
-<title>Explainer Cover</title>
+<title>Explainer Minimalist Cover</title>
 <style>
+  @font-face {
+    font-family: 'YujiSyuku';
+    src: url('/fonts/YujiSyuku-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+  }
   @font-face {
     font-family: 'NotoSerifSC';
     src: url('/fonts/NotoSerifSC-Regular.ttf') format('truetype');
@@ -16,104 +22,109 @@
     width: 1920px;
     height: 1080px;
     overflow: hidden;
-    background: #09090C;
-    color: #F4EFE4;
-    font-family: 'NotoSerifSC', 'STSong', serif;
+    background: #060608;
+    color: #F5E9D0;
+    font-family: 'YujiSyuku', 'STKaiti', 'KaiTi', 'NotoSerifSC', serif;
   }
   #cover {
     position: relative;
     width: 1920px;
     height: 1080px;
-    background: radial-gradient(ellipse at 65% 48%, #1A141C 0%, #09090C 78%);
+    background: radial-gradient(circle at 68% 50%, #121014 0%, #060608 72%);
+    overflow: hidden;
+  }
+  #deity-wrap {
+    position: absolute;
+    right: 170px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 880px;
+    height: 880px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #deity-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.96;
+    filter: contrast(1.06);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,1) 42%, rgba(0,0,0,0) 74%);
+    mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,1) 42%, rgba(0,0,0,0) 74%);
+  }
+  #deity-feather {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, transparent 48%, #060608 92%);
+    pointer-events: none;
+  }
+  #title-col {
+    position: absolute;
+    left: 340px;
+    top: 50%;
+    transform: translateY(-50%);
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: 0 130px;
-  }
-  #bg {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    opacity: 0.56;
-  }
-  #scrim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(8,8,12,0.92) 0%, rgba(8,8,12,0.72) 55%, rgba(8,8,12,0.38) 100%);
-  }
-  .border-frame {
-    position: absolute;
-    inset: 26px;
-    border: 1px solid rgba(223, 182, 104, 0.28);
-  }
-  .content {
-    position: relative;
+    align-items: center;
+    gap: 32px;
     z-index: 5;
-    max-width: 1180px;
   }
-  .badge {
-    display: inline-block;
-    padding: 10px 24px;
-    border-radius: 999px;
-    background: rgba(217, 83, 56, 0.24);
-    border: 1px solid rgba(255, 140, 105, 0.55);
-    color: #FFB29B;
-    font-size: 26px;
-    letter-spacing: 0.14em;
-    margin-bottom: 28px;
+  .calli-title {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-family: 'YujiSyuku', 'STKaiti', 'KaiTi', 'NotoSerifSC', serif;
+    font-size: 122px;
+    line-height: 1.15;
+    letter-spacing: 0.24em;
+    color: #F6DF9F;
+    text-shadow: 0 0 42px rgba(223, 182, 104, 0.26), 0 8px 28px rgba(0, 0, 0, 0.95);
   }
-  .title {
-    font-family: 'STKaiti', 'KaiTi', 'NotoSerifSC', serif;
-    font-size: 136px;
-    line-height: 1.12;
-    letter-spacing: 0.10em;
-    color: #F8DF9F;
-    text-shadow: 0 0 48px rgba(223, 182, 104, 0.35), 0 8px 30px rgba(0, 0, 0, 0.85);
-  }
-  .subtitle {
-    margin-top: 26px;
-    font-size: 46px;
-    letter-spacing: 0.08em;
-    color: #EFE6D5;
-  }
-  .rule {
-    width: 180px;
-    height: 3px;
-    background: linear-gradient(90deg, #DFB668, transparent);
-    margin: 34px 0;
-  }
-  .footer-line {
-    font-family: 'Cambria', 'Georgia', 'NotoSerifSC', serif;
-    font-size: 32px;
-    letter-spacing: 0.06em;
-    color: #DFB668;
+  .seal {
+    width: 44px;
+    height: 44px;
+    border: 2px solid rgba(196, 62, 42, 0.85);
+    border-radius: 5px;
+    background: rgba(168, 42, 26, 0.20);
+    color: #E36B56;
+    font-family: 'YujiSyuku', 'STKaiti', serif;
+    font-size: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0;
   }
 </style>
 </head>
 <body>
 <div id="cover">
-  <div id="bg"></div>
-  <div id="scrim"></div>
-  <div class="border-frame"></div>
-  <div class="content">
-    <div class="badge" id="cov-badge">MANASE · 第七末那识</div>
-    <div class="title" id="cov-title">秽迹金刚咒</div>
-    <div class="subtitle" id="cov-sub">唐密谐音 × 唯识八识转四智</div>
-    <div class="rule"></div>
-    <div class="footer-line" id="cov-foot">Oṃ bhihau guru ... manase ... ucchuṣma ... svāhā</div>
+  <div id="deity-wrap">
+    <img id="deity-img" src="" alt="" />
+    <div id="deity-feather"></div>
+  </div>
+  <div id="title-col">
+    <div class="calli-title" id="cov-title">穢跡金剛咒</div>
+    <div class="seal" id="cov-seal">密</div>
   </div>
 </div>
 <script>
   window.initCover = function(cfg) {
-    if (cfg.background_image) {
-      document.getElementById('bg').style.backgroundImage = `url('/assets/${cfg.background_image}')`;
-    }
     const cov = cfg.cover || {};
-    if (cov.badge) document.getElementById('cov-badge').textContent = cov.badge;
-    if (cov.title || cfg.title) document.getElementById('cov-title').textContent = cov.title || cfg.title;
-    if (cov.subtitle) document.getElementById('cov-sub').textContent = cov.subtitle;
-    if (cov.footer) document.getElementById('cov-foot').textContent = cov.footer;
+    const title = cov.title || cfg.title || '穢跡金剛咒';
+    document.getElementById('cov-title').textContent = title;
+    const sealEl = document.getElementById('cov-seal');
+    if (cov.seal === '') {
+      sealEl.style.display = 'none';
+    } else if (cov.seal) {
+      sealEl.textContent = cov.seal;
+    }
+    const imgName = cov.image || cfg.cover_image || 'ucchusma_deity.png';
+    const imgEl = document.getElementById('deity-img');
+    if (imgName) {
+      imgEl.src = `/assets/${imgName}`;
+    } else {
+      document.getElementById('deity-wrap').style.display = 'none';
+    }
   };
 </script>
 </body>

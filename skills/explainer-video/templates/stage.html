@@ -6,6 +6,13 @@
 <title>Explainer Stage</title>
 <style>
   @font-face {
+    font-family: 'YujiSyuku';
+    src: url('/fonts/YujiSyuku-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
     font-family: 'NotoSerifSC';
     src: url('/fonts/NotoSerifSC-Regular.ttf') format('truetype');
     font-weight: 100 900;
@@ -28,7 +35,7 @@
     --text-muted: #B6AC9B;
     --subtitle-bg: rgba(8, 8, 12, 0.82);
     --font-cn: 'NotoSerifSC', 'STSong', 'SimSun', serif;
-    --font-calli: 'STKaiti', 'KaiTi', 'NotoSerifSC', serif;
+    --font-calli: 'YujiSyuku', 'STKaiti', 'KaiTi', 'NotoSerifSC', serif;
     --font-iast: 'Cambria', 'Georgia', 'NotoSerifSC', serif;
   }
 
@@ -351,14 +358,34 @@
     color: var(--text-main);
   }
 
+  .mantra-footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
   .mantra-note-pill {
-    padding: 10px 26px;
+    padding: 10px 24px;
     border-radius: 999px;
     border: 1px solid rgba(223, 182, 104, 0.25);
     background: rgba(16, 14, 20, 0.72);
-    font-size: 20px;
+    font-size: 19px;
     color: var(--gold);
+    letter-spacing: 0.06em;
+  }
+
+  .audio-source-badge {
+    padding: 10px 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 140, 105, 0.62);
+    background: rgba(54, 22, 18, 0.85);
+    color: #FFB29B;
+    font-size: 19px;
+    font-weight: 600;
     letter-spacing: 0.08em;
+    box-shadow: 0 0 18px rgba(217, 83, 56, 0.26);
   }
 
   /* Scene 2: Narrative Split */
@@ -839,7 +866,160 @@
     text-align: center;
   }
 
-  /* Scene 8: Endcard */
+  /* Scene: Cover Intro (Minimalist) */
+  .cover-intro-wrap {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 68% 50%, #121014 0%, #060608 72%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cover-intro-title-col {
+    position: absolute;
+    left: 340px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    z-index: 5;
+  }
+  .cover-intro-calli {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-family: var(--font-calli);
+    font-size: 122px;
+    line-height: 1.15;
+    letter-spacing: 0.24em;
+    color: #F6DF9F;
+    text-shadow: 0 0 42px rgba(223, 182, 104, 0.26), 0 8px 28px rgba(0, 0, 0, 0.95);
+  }
+  .cover-intro-seal {
+    width: 44px;
+    height: 44px;
+    border: 2px solid rgba(196, 62, 42, 0.85);
+    border-radius: 5px;
+    background: rgba(168, 42, 26, 0.20);
+    color: #E36B56;
+    font-family: var(--font-calli);
+    font-size: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cover-intro-deity {
+    position: absolute;
+    right: 170px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 880px;
+    height: 880px;
+    overflow: hidden;
+  }
+
+  /* Scene: Chapter Title Card */
+  .chapter-card-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    gap: 24px;
+  }
+  .chapter-vline {
+    width: 2px;
+    height: 76px;
+    background: linear-gradient(180deg, transparent, var(--gold), transparent);
+  }
+  .chapter-main {
+    font-family: var(--font-calli);
+    font-size: 82px;
+    letter-spacing: 0.20em;
+    color: var(--gold-bright);
+    text-shadow: 0 0 38px rgba(223, 182, 104, 0.30);
+  }
+  .chapter-sub {
+    font-size: 26px;
+    letter-spacing: 0.16em;
+    color: var(--text-muted);
+  }
+
+  /* Scene: History Timeline (Yogacara Lineage) */
+  .timeline-grid {
+    margin-top: 26px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    position: relative;
+  }
+  .timeline-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 24px 22px;
+    min-height: 310px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 10px;
+    position: relative;
+    z-index: 2;
+  }
+  .timeline-card.focal {
+    border-color: rgba(217, 83, 56, 0.65);
+    background: rgba(40, 18, 16, 0.86);
+  }
+  .timeline-card.active {
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 32px rgba(223, 182, 104, 0.32);
+  }
+  .timeline-era {
+    font-size: 16px;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+  }
+  .timeline-card.focal .timeline-era { color: #FFA082; }
+  .timeline-title {
+    font-family: var(--font-calli);
+    font-size: 32px;
+    color: var(--gold-bright);
+  }
+  .timeline-body {
+    font-size: 19.5px;
+    line-height: 1.56;
+    color: var(--text-main);
+  }
+  .scripture-quote-box {
+    margin-top: 26px;
+    padding: 22px 32px;
+    border-radius: 14px;
+    background: rgba(26, 20, 16, 0.86);
+    border: 1px solid rgba(223, 182, 104, 0.42);
+    border-left: 5px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .scripture-quote-box.active {
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 32px rgba(223, 182, 104, 0.25);
+  }
+  .scripture-verse {
+    font-family: var(--font-calli);
+    font-size: 31px;
+    letter-spacing: 0.08em;
+    color: var(--gold-bright);
+  }
+  .scripture-ref {
+    font-size: 19px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* Scene: Endcard (Pure 2-sentence centered) & Pure Black Credits */
   .endcard-wrap {
     display: flex;
     flex-direction: column;
@@ -852,26 +1032,42 @@
 
   .endcard-epigram {
     font-family: var(--font-calli);
-    font-size: 56px;
-    line-height: 1.5;
-    letter-spacing: 0.12em;
+    font-size: 62px;
+    line-height: 1.65;
+    letter-spacing: 0.14em;
     color: var(--gold-bright);
-    text-shadow: 0 0 36px rgba(223, 182, 104, 0.35);
-    max-width: 1420px;
+    text-shadow: 0 0 38px rgba(223, 182, 104, 0.34);
+    max-width: 1500px;
     white-space: pre-line;
   }
 
-  .endcard-divider {
-    width: 180px;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    margin: 34px auto;
+  .credits-wrap {
+    position: fixed;
+    inset: 0;
+    background: #000000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 140px;
+    gap: 28px;
   }
-
-  .endcard-sources {
-    font-size: 23px;
-    line-height: 1.8;
-    color: var(--text-muted);
+  .credits-heading {
+    font-family: var(--font-calli);
+    font-size: 34px;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+  }
+  .credits-rule {
+    width: 140px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(223,182,104,0.55), transparent);
+  }
+  .credits-body {
+    font-size: 24px;
+    line-height: 1.95;
+    color: #CFC7B8;
     letter-spacing: 0.06em;
     white-space: pre-line;
   }
@@ -1076,23 +1272,57 @@
     return svg;
   }
 
-  function renderScene1TitleMantra(scene, timeSec, cueIdx) {
+  function getChantSweepIndex(sceneIndex, scene, timeSec, cueIdx, totalItems) {
+    const cues = scene.cues || [];
+    const cueObj = cues[cueIdx];
+    if (!cueObj || !cueObj.is_chant || totalItems <= 0) return -1;
+    const mScene = MANIFEST && MANIFEST.scenes ? MANIFEST.scenes[sceneIndex] : null;
+    const mCue = mScene && mScene.cues ? mScene.cues[cueIdx] : null;
+    if (mCue) {
+      const span = Math.max(0.5, mCue.end_sec - mCue.start_sec);
+      const frac = clamp((timeSec - mCue.start_sec) / span);
+      return Math.min(totalItems - 1, Math.floor(frac * totalItems));
+    }
+    // Static preview fallback: highlight middle section
+    return Math.floor(totalItems * 0.48);
+  }
+
+  function getMaxRevealStep(scene, cueIdx, totalItems) {
+    if (!MANIFEST || cueIdx < 0) return totalItems - 1;
+    const cues = scene.cues || [];
+    let maxStep = 0;
+    for (let k = 0; k <= Math.min(cueIdx, cues.length - 1); k++) {
+      const rs = cues[k].reveal_step;
+      if (typeof rs === 'number') maxStep = Math.max(maxStep, rs);
+      const ss = cues[k].stage_step;
+      if (typeof ss === 'number') maxStep = Math.max(maxStep, ss);
+    }
+    return maxStep;
+  }
+
+  function renderScene1TitleMantra(sceneIndex, scene, timeSec, cueIdx) {
     const phrases = scene.phrases || [];
     const headerOp = easeOutCubic(timeSec / 0.6);
-    const activeIdx = cueIdx >= 0 ? Math.min(phrases.length - 1, Math.floor((cueIdx / Math.max(1, (scene.cues || []).length)) * phrases.length)) : -1;
+    const sweepIdx = getChantSweepIndex(sceneIndex, scene, timeSec, cueIdx, phrases.length);
 
     const chipsHtml = phrases.map((p, i) => {
-      const delay = 0.25 + i * 0.06;
+      const delay = 0.22 + i * 0.05;
       const prog = easeOutCubic((timeSec - delay) / 0.45);
       const ty = lerp(18, 0, prog);
       const isHighlight = !!p.highlight;
-      const isCueActive = (cueIdx >= 1 && i >= activeIdx - 1 && i <= activeIdx + 2) || (cueIdx >= 2 && isHighlight);
+      const isCueActive = sweepIdx >= 0
+        ? (i === sweepIdx || i === sweepIdx - 1)
+        : (cueIdx >= 0 && isHighlight);
       return `<div class="mantra-chip ${isHighlight ? 'accent' : ''} ${isCueActive ? 'active' : ''}"
                    style="opacity:${prog.toFixed(3)}; transform:translateY(${ty.toFixed(1)}px);">
         <div class="mantra-tang">${escapeHtml(p.tang)}</div>
         <div class="mantra-gloss">${escapeHtml(p.gloss)}</div>
       </div>`;
     }).join('');
+
+    const srcBadge = scene.audio_source
+      ? `<div class="audio-source-badge">${escapeHtml(scene.audio_source)}</div>`
+      : '';
 
     return `
       <div class="title-mantra-wrap">
@@ -1102,8 +1332,11 @@
           <div class="mantra-sub-title">${escapeHtml(scene.subtitle || '')}</div>
         </div>
         <div class="mantra-grid">${chipsHtml}</div>
-        <div class="mantra-note-pill" style="opacity:${easeOutCubic((timeSec - 0.9) / 0.5).toFixed(3)};">
-          ${escapeHtml(scene.footnote || '《秽迹金刚说神通大满陀罗尼法术灵要门》 · 四十三字古本')}
+        <div class="mantra-footer-row" style="opacity:${easeOutCubic((timeSec - 0.85) / 0.5).toFixed(3)};">
+          ${srcBadge}
+          <div class="mantra-note-pill">
+            ${escapeHtml(scene.footnote || '《秽迹金刚说神通大满陀罗尼法术灵要门》 · 四十三字古本')}
+          </div>
         </div>
       </div>`;
   }
@@ -1111,21 +1344,35 @@
   function renderScene2NarrativeSplit(scene, timeSec, cueIdx) {
     const points = scene.points || [];
     const leftOp = easeOutCubic(timeSec / 0.65);
+    const cues = scene.cues || [];
+    const curCue = cues[cueIdx] || {};
+    const maxStep = getMaxRevealStep(scene, cueIdx, points.length);
+    const activeStep = typeof curCue.reveal_step === 'number' ? curCue.reveal_step : -1;
+
     const pointsHtml = points.map((pt, i) => {
-      const prog = easeOutCubic((timeSec - 0.2 - i * 0.2) / 0.5);
+      const prog = easeOutCubic((timeSec - 0.2 - i * 0.18) / 0.5);
+      const dim = (MANIFEST && i > maxStep) ? 0.16 : 1.0;
       const tx = lerp(24, 0, prog);
-      const active = cueIdx === i;
-      return `<div class="point-card ${active ? 'active' : ''}" style="opacity:${prog.toFixed(3)}; transform:translateX(${tx.toFixed(1)}px);">
+      const active = activeStep === i;
+      return `<div class="point-card ${active ? 'active' : ''}" style="opacity:${(prog * dim).toFixed(3)}; transform:translateX(${tx.toFixed(1)}px);">
         <div class="point-heading">${escapeHtml(pt.heading)}</div>
         <div class="point-body">${escapeHtml(pt.body)}</div>
       </div>`;
     }).join('');
 
-    const quoteProg = easeOutCubic((timeSec - 0.85) / 0.5);
+    const quoteShow = !MANIFEST || maxStep >= points.length - 1;
+    const quoteProg = easeOutCubic((timeSec - 0.85) / 0.5) * (quoteShow ? 1.0 : 0.18);
+    const imgScale = (1.0 + 0.035 * clamp(timeSec / 28.0)).toFixed(4);
+    const emblemVisual = scene.emblem_image
+      ? `<div style="width:520px; height:520px; overflow:hidden; position:relative;">
+           <img src="/assets/${escapeHtml(scene.emblem_image)}" style="width:100%; height:100%; object-fit:contain; transform:scale(${imgScale}); filter:contrast(1.06); -webkit-mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,1) 44%, rgba(0,0,0,0) 74%); mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,1) 44%, rgba(0,0,0,0) 74%);" />
+         </div>`
+      : renderEmblemSVG(scene.emblem || 'vajra_flame', timeSec);
+
     return `
       <div class="split-layout">
         <div class="emblem-panel" style="opacity:${leftOp.toFixed(3)};">
-          ${renderEmblemSVG(scene.emblem || 'vajra_flame', timeSec)}
+          ${emblemVisual}
           <div class="emblem-caption">${escapeHtml(scene.emblem_caption || '乌枢瑟摩明王 · 智火焚秽')}</div>
         </div>
         <div>
@@ -1140,15 +1387,17 @@
 
   function renderScene3PhraseBreakdown(scene, timeSec, cueIdx) {
     const items = scene.items || [];
+    const cueObj = (scene.cues || [])[cueIdx] || {};
+    const maxStep = getMaxRevealStep(scene, cueIdx, items.length);
+
     const cardsHtml = items.map((item, i) => {
-      const prog = easeOutCubic((timeSec - 0.15 - i * 0.12) / 0.5);
+      const prog = easeOutCubic((timeSec - 0.15 - i * 0.10) / 0.5);
+      const dim = (MANIFEST && i > maxStep) ? 0.18 : 1.0;
       const ty = lerp(22, 0, prog);
-      const cueObj = (scene.cues || [])[cueIdx];
-      const activeById = cueObj && cueObj.highlight_id && cueObj.highlight_id === item.id;
-      const activeFallback = !cueObj?.highlight_id && (cueIdx === i);
-      const isActive = activeById || activeFallback;
+      const activeById = cueObj.highlight_id && cueObj.highlight_id === item.id;
+      const isActive = !!activeById;
       return `<div class="bk-card ${item.highlight ? 'focal' : ''} ${isActive ? 'active' : ''}"
-                   style="opacity:${prog.toFixed(3)}; transform:translateY(${ty.toFixed(1)}px) scale(${isActive ? 1.02 : 1.0});">
+                   style="opacity:${(prog * dim).toFixed(3)}; transform:translateY(${ty.toFixed(1)}px) scale(${isActive ? 1.02 : 1.0});">
         <div>
           <div class="bk-tag">${escapeHtml(item.tag || '')}</div>
           <div class="bk-roman">${escapeHtml(item.roman)}</div>
@@ -1171,12 +1420,14 @@
     const layers = scene.layers || [];
     const cueObj = (scene.cues || [])[cueIdx] || {};
     const activeLayerIdx = typeof cueObj.stage_step === 'number' ? cueObj.stage_step : -1;
+    const maxStep = getMaxRevealStep(scene, cueIdx, layers.length);
 
     const listHtml = layers.map((ly, i) => {
-      const prog = easeOutCubic((timeSec - 0.15 - i * 0.15) / 0.5);
+      const prog = easeOutCubic((timeSec - 0.15 - i * 0.14) / 0.5);
+      const dim = (MANIFEST && i > maxStep) ? 0.18 : 1.0;
       const active = activeLayerIdx === i;
       const pills = (ly.pills || []).map(p => `<span class="klesha-pill">${escapeHtml(p)}</span>`).join('');
-      return `<div class="layer-item ${ly.highlight ? 'focal' : ''} ${active ? 'active' : ''}" style="opacity:${prog.toFixed(3)};">
+      return `<div class="layer-item ${ly.highlight ? 'focal' : ''} ${active ? 'active' : ''}" style="opacity:${(prog * dim).toFixed(3)};">
         <div class="layer-head">
           <span class="layer-name">${escapeHtml(ly.name)}</span>
           <span class="layer-sanskrit">${escapeHtml(ly.sanskrit || '')}</span>
@@ -1205,12 +1456,17 @@
       <path d="M6 22 H52 M40 10 L54 22 L40 34" stroke="#DFB668" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`;
 
+    const cues = scene.cues || [];
+    const curCue = cues[cueIdx] || {};
+    const activeStep = typeof curCue.reveal_step === 'number' ? curCue.reveal_step : 2;
+    const maxStep = getMaxRevealStep(scene, cueIdx, 3);
+
     const c0 = cols[0] || {};
     const c1 = cols[1] || {};
     const c2 = cols[2] || {};
-    const p0 = easeOutCubic((timeSec - 0.15) / 0.55);
-    const p1 = easeOutCubic((timeSec - 0.45) / 0.55);
-    const p2 = easeOutCubic((timeSec - 0.75) / 0.55);
+    const p0 = easeOutCubic((timeSec - 0.15) / 0.55) * (MANIFEST && maxStep < 0 ? 0.18 : 1.0);
+    const p1 = easeOutCubic((timeSec - 0.45) / 0.55) * (MANIFEST && maxStep < 1 ? 0.18 : 1.0);
+    const p2 = easeOutCubic((timeSec - 0.75) / 0.55) * (MANIFEST && maxStep < 2 ? 0.18 : 1.0);
 
     const cardHtml = (c, cls, prog, active) => `
       <div class="contrast-card ${cls}" style="opacity:${prog.toFixed(3)}; transform:translateY(${lerp(20, 0, prog).toFixed(1)}px); ${active ? 'box-shadow:0 0 44px rgba(248,223,159,0.28);' : ''}">
@@ -1228,17 +1484,18 @@
         <div class="section-title">${escapeHtml(scene.title)}</div>
         <div class="section-subtitle">${escapeHtml(scene.subtitle || '')}</div>
         <div class="contrast-grid">
-          ${cardHtml(c0, '', p0, cueIdx === 0)}
+          ${cardHtml(c0, '', p0, activeStep === 0)}
           <div class="arrow-col" style="opacity:${p1.toFixed(3)};">${arrowSvg}</div>
-          ${cardHtml(c1, 'focal', p1, cueIdx === 1)}
+          ${cardHtml(c1, 'focal', p1, activeStep === 1)}
           <div class="arrow-col" style="opacity:${p2.toFixed(3)};">${arrowSvg}</div>
-          ${cardHtml(c2, 'breakthrough', p2, cueIdx >= 2)}
+          ${cardHtml(c2, 'breakthrough', p2, activeStep >= 2)}
         </div>
       </div>`;
   }
 
   function renderScene6TransformFlow(scene, timeSec, cueIdx) {
     const mappings = scene.mappings || [];
+    const maxStep = getMaxRevealStep(scene, cueIdx, mappings.length);
     const leftHtml = mappings.map((m, i) => {
       const p = easeOutCubic((timeSec - 0.15 - i * 0.12) / 0.45);
       const isFocal = !!m.highlight;
@@ -1250,26 +1507,27 @@
 
     const rightHtml = mappings.map((m, i) => {
       const p = easeOutCubic((timeSec - 0.55 - i * 0.14) / 0.5);
+      const dim = (MANIFEST && i > maxStep) ? 0.22 : 1.0;
       const isFocal = !!m.highlight;
-      return `<div class="flow-node ${isFocal ? 'focal-right' : ''}" style="opacity:${p.toFixed(3)};">
+      return `<div class="flow-node ${isFocal ? 'focal-right' : ''}" style="opacity:${(p * dim).toFixed(3)};">
         <div class="flow-node-title">${escapeHtml(m.to_title)}</div>
         <div class="flow-node-sub">${escapeHtml(m.to_sub)}</div>
       </div>`;
     }).join('');
 
-    // Animated SVG bezier connectors connecting x=520..778 and x=950..1208 across 1728px width
     const ys = [56, 192, 328, 464];
     let paths = '';
     ys.forEach((y, i) => {
       const m = mappings[i] || {};
       const prog = easeOutCubic((timeSec - 0.45 - i * 0.16) / 0.75);
+      const dim = (MANIFEST && i > maxStep) ? 0.28 : 1.0;
       const col = m.highlight ? '#FF9E80' : '#DFB668';
       const sw = m.highlight ? 3.8 : 2.2;
       const d1 = `M 522 ${y} C 640 ${y}, 670 260, 776 260`;
       const d2 = `M 952 260 C 1058 260, 1088 ${y}, 1206 ${y}`;
-      paths += `<path d="${d1}" stroke="${col}" stroke-width="${sw}" stroke-opacity="${(0.35 + 0.65 * prog).toFixed(2)}" fill="none" stroke-dasharray="450" stroke-dashoffset="${((1 - prog) * 450).toFixed(1)}"/>`;
-      paths += `<path d="${d2}" stroke="${col}" stroke-width="${sw}" stroke-opacity="${(0.35 + 0.65 * prog).toFixed(2)}" fill="none" stroke-dasharray="450" stroke-dashoffset="${((1 - prog) * 450).toFixed(1)}"/>`;
-      if (prog > 0.25) {
+      paths += `<path d="${d1}" stroke="${col}" stroke-width="${sw}" stroke-opacity="${((0.35 + 0.65 * prog) * dim).toFixed(2)}" fill="none" stroke-dasharray="450" stroke-dashoffset="${((1 - prog) * 450).toFixed(1)}"/>`;
+      paths += `<path d="${d2}" stroke="${col}" stroke-width="${sw}" stroke-opacity="${((0.35 + 0.65 * prog) * dim).toFixed(2)}" fill="none" stroke-dasharray="450" stroke-dashoffset="${((1 - prog) * 450).toFixed(1)}"/>`;
+      if (prog > 0.25 && dim > 0.5) {
         const orbT = ((timeSec * 0.55 + i * 0.25) % 1);
         const ox = lerp(952, 1206, orbT);
         const oy = lerp(260, y, easeOutCubic(orbT));
@@ -1296,18 +1554,19 @@
       </div>`;
   }
 
-  function renderScene7RomanizationFinale(scene, timeSec, cueIdx) {
+  function renderScene7RomanizationFinale(sceneIndex, scene, timeSec, cueIdx) {
     const rows = scene.rows || [];
     let tokenCounter = 0;
     const totalTokens = rows.reduce((acc, r) => acc + r.length, 0);
-    const nCues = Math.max(1, (scene.cues || []).length);
-    const activeTokenStart = cueIdx >= 1 ? Math.floor(((cueIdx - 1) / Math.max(1, nCues - 1)) * totalTokens) : -1;
+    const sweepIdx = getChantSweepIndex(sceneIndex, scene, timeSec, cueIdx, totalTokens);
 
-    const rowsHtml = rows.map((row, rIdx) => {
+    const rowsHtml = rows.map((row) => {
       const tokensHtml = row.map((tk) => {
         const idx = tokenCounter++;
-        const prog = easeOutCubic((timeSec - 0.15 - idx * 0.06) / 0.45);
-        const isActive = (cueIdx >= 1 && idx >= activeTokenStart - 1 && idx <= activeTokenStart + 3) || (cueIdx === 0 && tk.highlight);
+        const prog = easeOutCubic((timeSec - 0.15 - idx * 0.05) / 0.45);
+        const isActive = sweepIdx >= 0
+          ? (idx === sweepIdx || idx === sweepIdx - 1)
+          : (cueIdx >= 0 && tk.highlight);
         return `<div class="roman-token ${tk.highlight ? 'highlight' : ''} ${isActive ? 'active' : ''}"
                      style="opacity:${prog.toFixed(3)}; transform:translateY(${lerp(16, 0, prog).toFixed(1)}px);">
           <div class="roman-iast">${escapeHtml(tk.iast)}</div>
@@ -1317,6 +1576,10 @@
       return `<div class="roman-row">${tokensHtml}</div>`;
     }).join('');
 
+    const srcBadge = scene.audio_source
+      ? `<div class="audio-source-badge">${escapeHtml(scene.audio_source)}</div>`
+      : '';
+
     return `
       <div class="roman-wrap">
         <div style="text-align:center;">
@@ -1324,9 +1587,81 @@
           <div class="section-title">${escapeHtml(scene.title)}</div>
         </div>
         <div class="roman-lines">${rowsHtml}</div>
-        <div class="lineage-note" style="opacity:${easeOutCubic((timeSec - 0.9) / 0.5).toFixed(3)};">
-          ${escapeHtml(scene.lineage_note || '')}
+        <div class="mantra-footer-row" style="opacity:${easeOutCubic((timeSec - 0.85) / 0.5).toFixed(3)};">
+          ${srcBadge}
+          <div class="lineage-note" style="margin-top:0;">
+            ${escapeHtml(scene.lineage_note || '')}
+          </div>
         </div>
+      </div>`;
+  }
+
+  function renderCoverIntro(scene, timeSec, sceneDur) {
+    const imgName = scene.image || (STORYBOARD.cover && STORYBOARD.cover.image) || 'ucchusma_deity.png';
+    const title = scene.title || (STORYBOARD.cover && STORYBOARD.cover.title) || '穢跡金剛咒';
+    const seal = scene.seal !== undefined ? scene.seal : (STORYBOARD.cover && STORYBOARD.cover.seal) || '密';
+    const scale = (1.0 + 0.03 * clamp(timeSec / Math.max(1, sceneDur))).toFixed(4);
+    const op = easeOutCubic(timeSec / 0.75);
+    return `
+      <div class="cover-intro-wrap" style="opacity:${op.toFixed(3)};">
+        <div class="cover-intro-deity">
+          <img src="/assets/${escapeHtml(imgName)}" style="width:100%; height:100%; object-fit:contain; transform:scale(${scale}); opacity:0.96; filter:contrast(1.06); -webkit-mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,1) 42%, rgba(0,0,0,0) 74%); mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,1) 42%, rgba(0,0,0,0) 74%);" />
+        </div>
+        <div class="cover-intro-title-col">
+          <div class="cover-intro-calli">${escapeHtml(title)}</div>
+          ${seal ? `<div class="cover-intro-seal">${escapeHtml(seal)}</div>` : ''}
+        </div>
+      </div>`;
+  }
+
+  function renderChapterCard(scene, timeSec) {
+    const op = easeOutCubic(timeSec / 0.55);
+    const ty = lerp(14, 0, op);
+    return `
+      <div class="chapter-card-wrap" style="opacity:${op.toFixed(3)}; transform:translateY(${ty.toFixed(1)}px);">
+        <div class="chapter-vline"></div>
+        <div class="chapter-main">${escapeHtml(scene.title)}</div>
+        ${scene.subtitle ? `<div class="chapter-sub">${escapeHtml(scene.subtitle)}</div>` : ''}
+        <div class="chapter-vline"></div>
+      </div>`;
+  }
+
+  function renderHistoryTimeline(scene, timeSec, cueIdx) {
+    const steps = scene.steps || [];
+    const maxStep = getMaxRevealStep(scene, cueIdx, steps.length + 1);
+    const cues = scene.cues || [];
+    const curCue = cues[cueIdx] || {};
+    const activeStep = typeof curCue.reveal_step === 'number' ? curCue.reveal_step : -1;
+
+    const cardsHtml = steps.map((st, i) => {
+      const prog = easeOutCubic((timeSec - 0.15 - i * 0.14) / 0.5);
+      const dim = (MANIFEST && i > maxStep) ? 0.18 : 1.0;
+      const isActive = activeStep === i;
+      return `<div class="timeline-card ${st.highlight ? 'focal' : ''} ${isActive ? 'active' : ''}"
+                   style="opacity:${(prog * dim).toFixed(3)}; transform:translateY(${lerp(18, 0, prog).toFixed(1)}px);">
+        <div class="timeline-era">${escapeHtml(st.era)}</div>
+        <div class="timeline-title">${escapeHtml(st.title)}</div>
+        <div class="timeline-body">${escapeHtml(st.body)}</div>
+      </div>`;
+    }).join('');
+
+    const qShow = !MANIFEST || maxStep >= steps.length;
+    const qActive = activeStep >= steps.length;
+    const qOp = easeOutCubic((timeSec - 0.85) / 0.5) * (qShow ? 1.0 : 0.16);
+    const quoteBox = scene.scripture_verse
+      ? `<div class="scripture-quote-box ${qActive ? 'active' : ''}" style="opacity:${qOp.toFixed(3)};">
+           <div class="scripture-verse">${escapeHtml(scene.scripture_verse)}</div>
+           <div class="scripture-ref">${escapeHtml(scene.scripture_ref || '')}</div>
+         </div>`
+      : '';
+
+    return `
+      <div>
+        <div class="section-kicker">${escapeHtml(scene.kicker || '')}</div>
+        <div class="section-title">${escapeHtml(scene.title)}</div>
+        <div class="section-subtitle">${escapeHtml(scene.subtitle || '')}</div>
+        <div class="timeline-grid">${cardsHtml}</div>
+        ${quoteBox}
       </div>`;
   }
 
@@ -1335,16 +1670,23 @@
     const rot = (timeSec * 5) % 360;
     return `
       <div class="endcard-wrap" style="opacity:${op.toFixed(3)};">
-        <svg width="240" height="240" viewBox="0 0 240 240" fill="none" style="position:absolute; opacity:0.22; pointer-events:none;">
-          <g transform="rotate(${rot} 120 120)">
-            <circle cx="120" cy="120" r="108" stroke="#DFB668" stroke-width="1.5" stroke-dasharray="8 8"/>
-            <circle cx="120" cy="120" r="82" stroke="#D95338" stroke-width="1.2"/>
+        <svg width="260" height="260" viewBox="0 0 260 260" fill="none" style="position:absolute; opacity:0.18; pointer-events:none;">
+          <g transform="rotate(${rot} 130 130)">
+            <circle cx="130" cy="130" r="116" stroke="#DFB668" stroke-width="1.5" stroke-dasharray="8 8"/>
+            <circle cx="130" cy="130" r="88" stroke="#D95338" stroke-width="1.2"/>
           </g>
         </svg>
-        <div class="section-kicker">${escapeHtml(scene.kicker || '圆满 · 结语')}</div>
         <div class="endcard-epigram">${escapeHtml(scene.epigram || scene.title)}</div>
-        <div class="endcard-divider"></div>
-        <div class="endcard-sources">${escapeHtml(scene.sources || '')}</div>
+      </div>`;
+  }
+
+  function renderCreditsBlack(scene, timeSec) {
+    const op = easeOutCubic(timeSec / 0.85);
+    return `
+      <div class="credits-wrap" style="opacity:${op.toFixed(3)};">
+        <div class="credits-heading">${escapeHtml(scene.title || '參考典籍與音源出處')}</div>
+        <div class="credits-rule"></div>
+        <div class="credits-body">${escapeHtml(scene.sources || '')}</div>
       </div>`;
   }
 
@@ -1372,21 +1714,30 @@
       ? MANIFEST.scenes[sceneIndex].duration_sec
       : (scene.min_duration || 12.0);
 
+    const isMinimal = (scene.type === 'cover_intro' || scene.type === 'chapter_card' || scene.type === 'endcard' || scene.type === 'credits_black');
+    const isPureBlack = (scene.type === 'credits_black' || scene.type === 'cover_intro');
+
     // Background Ken Burns + opacity
     const bgLayer = document.getElementById('bg-image-layer');
-    if (scene.background_image || STORYBOARD.background_image) {
+    if (!isPureBlack && (scene.background_image || STORYBOARD.background_image)) {
       const imgName = scene.background_image || STORYBOARD.background_image;
       bgLayer.style.backgroundImage = `url('/assets/${imgName}')`;
       const scale = 1.0 + 0.045 * clamp(sceneTimeSec / Math.max(1, sceneDur));
-      bgLayer.style.opacity = scene.type === 'endcard' ? '0.18' : '0.32';
+      bgLayer.style.opacity = scene.type === 'endcard' ? '0.14' : (scene.type === 'chapter_card' ? '0.16' : '0.30');
       bgLayer.style.transform = `scale(${scale.toFixed(4)})`;
     } else {
       bgLayer.style.opacity = '0';
     }
 
-    drawParticles(sceneTimeSec + sceneIndex * 11.3);
+    if (isPureBlack) {
+      pCtx.clearRect(0, 0, 1920, 1080);
+    } else {
+      drawParticles(sceneTimeSec + sceneIndex * 11.3);
+    }
 
-    // HUD top progress
+    // HUD top progress & border visibility
+    document.getElementById('hud-top').style.display = isMinimal ? 'none' : 'flex';
+    document.querySelector('.frame-border').style.display = isPureBlack ? 'none' : 'block';
     document.getElementById('hud-chapter').textContent =
       `${String(sceneIndex + 1).padStart(2, '0')} / ${String(totalScenes).padStart(2, '0')} · ${scene.nav_label || scene.title}`;
     const dotsEl = document.getElementById('hud-dots');
@@ -1398,14 +1749,23 @@
     // Render scene content
     const root = document.getElementById('scene-root');
     switch (scene.type) {
+      case 'cover_intro':
+        root.innerHTML = renderCoverIntro(scene, sceneTimeSec, sceneDur);
+        break;
+      case 'chapter_card':
+        root.innerHTML = renderChapterCard(scene, sceneTimeSec);
+        break;
       case 'title_mantra':
-        root.innerHTML = renderScene1TitleMantra(scene, sceneTimeSec, cueIndex);
+        root.innerHTML = renderScene1TitleMantra(sceneIndex, scene, sceneTimeSec, cueIndex);
         break;
       case 'narrative_split':
         root.innerHTML = renderScene2NarrativeSplit(scene, sceneTimeSec, cueIndex);
         break;
       case 'phrase_breakdown':
         root.innerHTML = renderScene3PhraseBreakdown(scene, sceneTimeSec, cueIndex);
+        break;
+      case 'history_timeline':
+        root.innerHTML = renderHistoryTimeline(scene, sceneTimeSec, cueIndex);
         break;
       case 'layered_diagram':
         root.innerHTML = renderScene4LayeredDiagram(scene, sceneTimeSec, cueIndex);
@@ -1417,7 +1777,10 @@
         root.innerHTML = renderScene6TransformFlow(scene, sceneTimeSec, cueIndex);
         break;
       case 'romanization_finale':
-        root.innerHTML = renderScene7RomanizationFinale(scene, sceneTimeSec, cueIndex);
+        root.innerHTML = renderScene7RomanizationFinale(sceneIndex, scene, sceneTimeSec, cueIndex);
+        break;
+      case 'credits_black':
+        root.innerHTML = renderCreditsBlack(scene, sceneTimeSec);
         break;
       case 'endcard':
       default:
