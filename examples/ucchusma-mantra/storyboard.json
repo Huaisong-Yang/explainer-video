@@ -1,0 +1,412 @@
+{
+  "slug": "ucchusma-mantra",
+  "title": "秽迹金刚咒",
+  "series_label": "密藏唯识讲记",
+  "theme": "tang-gold",
+  "background_image": "backdrop_tang_gold.png",
+  "cover": {
+    "badge": "MANASE · 第七末那识",
+    "title": "秽迹金刚咒",
+    "subtitle": "唐密谐音 × 唯识八识转四智",
+    "footer": "Oṃ bhihau guru ... manase ... ucchuṣma ... svāhā"
+  },
+  "scenes": [
+    {
+      "id": "scene_01_tang_mantra",
+      "type": "title_mantra",
+      "nav_label": "唐密古音",
+      "kicker": "第一幕 · 唐密古本 · 汉字谐音",
+      "title": "秽迹金刚咒",
+      "subtitle": "唐代汉译音写古本（四十三字）与现代汉字谐音对照",
+      "footnote": "典出唐·阿质达霰译《秽迹金刚说神通大满陀罗尼法术灵要门》（大正藏 T21 No. 1228）",
+      "min_duration": 18.0,
+      "lead_in": 0.7,
+      "inter_cue_gap": 0.28,
+      "tail_pad": 1.1,
+      "phrases": [
+        { "tang": "唵", "gloss": "嗡（Oṃ）", "highlight": false },
+        { "tang": "咈咶啒聿", "gloss": "必滑骨鲁", "highlight": false },
+        { "tang": "摩訶般囉", "gloss": "摩诃波啰", "highlight": false },
+        { "tang": "狠那得", "gloss": "狠那得", "highlight": false },
+        { "tang": "吻汁吻", "gloss": "吻汁吻", "highlight": false },
+        { "tang": "醯摩尼", "gloss": "希摩尼", "highlight": false },
+        { "tang": "微咭微", "gloss": "微吉微", "highlight": false },
+        { "tang": "摩那棲", "gloss": "摩那栖 (Manase)", "highlight": true },
+        { "tang": "唵", "gloss": "嗡（Oṃ）", "highlight": false },
+        { "tang": "斫急那", "gloss": "斫急那", "highlight": false },
+        { "tang": "烏深暮", "gloss": "乌深暮 (Ucchuṣma)", "highlight": true },
+        { "tang": "啒聿", "gloss": "骨鲁", "highlight": false },
+        { "tang": "吽吽吽", "gloss": "吽 吽 吽", "highlight": false },
+        { "tang": "泮泮泮泮泮", "gloss": "泮 泮 泮 泮 泮", "highlight": false },
+        { "tang": "娑訶", "gloss": "娑诃（Svāhā）", "highlight": false }
+      ],
+      "cues": [
+        {
+          "tts_text": "你眼前看到的这四十三字汉字，就是汉传唐密流传千年的秽迹金刚根本咒。",
+          "subtitle_text": "眼前这四十三字古本，正是汉传唐密流传千年的《秽迹金刚咒》。"
+        },
+        {
+          "tts_text": "先依唐密古本谐音读一遍：嗡，必滑骨鲁，摩诃波啰，狠那得，吻汁吻，希摩尼，微吉微，摩那栖。",
+          "subtitle_text": "唐密古音谐音：唵、咈咶啒聿、摩訶般囉、狠那得、吻汁吻、醯摩尼、微咭微、摩那棲。"
+        },
+        {
+          "tts_text": "嗡，斫急那，乌深暮，骨鲁，吽吽吽，泮泮泮泮泮，娑诃。古人用汉字谐音锁住梵语声波，背后却藏着直指人心深处的密码。",
+          "subtitle_text": "唵、斫急那、烏深暮、啒聿、吽吽吽、泮泮泮泮泮、娑訶——字字谐音背后皆有深意。"
+        }
+      ]
+    },
+    {
+      "id": "scene_02_origin",
+      "type": "narrative_split",
+      "nav_label": "因缘本尊",
+      "kicker": "第二幕 · 缘起与本尊",
+      "title": "何为「秽迹金刚」？",
+      "emblem": "vajra_flame",
+      "emblem_caption": "乌枢瑟摩明王 · Ucchuṣma · 智火焚秽",
+      "min_duration": 17.0,
+      "lead_in": 0.65,
+      "inter_cue_gap": 0.28,
+      "tail_pad": 1.0,
+      "points": [
+        {
+          "heading": "涅槃缘起：螺髻梵王以秽设障",
+          "body": "释迦牟尼佛临入涅槃，螺髻梵王骄慢不来朝见，更以种种污秽不净设成结界，天仙咒仙皆难以近前。"
+        },
+        {
+          "heading": "左心化现：乌枢瑟摩忿怒明王",
+          "body": "佛陀左心旋化出「秽迹金刚」（梵名 Ucchuṣma，火头金刚），一指之下，百千秽恶悉皆化为清净大地。"
+        },
+        {
+          "heading": "内在密义：以智慧烈火烧尽无明",
+          "body": "所谓「秽」，外指五浊不净，内则直指众生最深重难调的骄慢、贪染与无明执着。"
+        }
+      ],
+      "quote": "经云：「世尊左心化现大力威怒金刚，手执金刚杵，能焚一切不净与无明障蔽。」",
+      "cues": [
+        {
+          "tts_text": "为什么要叫秽迹金刚？据《灵要门经》记载，佛陀临入涅槃时，螺髻梵王因为心怀骄慢，竟以种种不净秽物设下结界。",
+          "subtitle_text": "佛陀涅槃之际，螺髻梵王心怀骄慢，以种种不净秽物设障阻法。"
+        },
+        {
+          "tts_text": "此时佛陀从左心化现出乌枢瑟摩明王，也就是秽迹金刚，一指之间便令一切污秽悉数化为清净国土。",
+          "subtitle_text": "世尊左心化现「秽迹金刚」（乌枢瑟摩明王），一指之间化秽为净。"
+        },
+        {
+          "tts_text": "而更深一层看，这里的秽迹不只是外在污浊，更是众生内心最顽固的傲慢、欲望与执着。",
+          "subtitle_text": "「秽迹」不仅指外在污浊，更直指众生内心深重顽固的傲慢与执着。"
+        }
+      ]
+    },
+    {
+      "id": "scene_03_breakdown",
+      "type": "phrase_breakdown",
+      "nav_label": "咒文拆解",
+      "kicker": "第三幕 · 咒句密码",
+      "title": "咒文拆解：隐藏其中的修心坐标",
+      "subtitle": "从礼敬起音到摧破我执的六重核心结构",
+      "min_duration": 18.0,
+      "lead_in": 0.65,
+      "inter_cue_gap": 0.28,
+      "tail_pad": 1.0,
+      "items": [
+        {
+          "id": "om",
+          "tag": "01 · 宇宙起音",
+          "roman": "Oṃ",
+          "tang": "唵（嗡）",
+          "desc": "诸咒之母，代表皈命诸佛，摄持身、口、意三业归于清净寂然。",
+          "highlight": false
+        },
+        {
+          "id": "mahapra",
+          "tag": "02 · 大威德力",
+          "roman": "Mahā-pra · Bhihau",
+          "tang": "咈咶啒聿 · 摩訶般囉",
+          "desc": "赞叹与呼请金刚尊之大誓愿、大威神力，震撼唤醒沉睡觉性。",
+          "highlight": false
+        },
+        {
+          "id": "himani",
+          "tag": "03 · 清凉洗垢",
+          "roman": "Himaṇi · Vikivi",
+          "tang": "醯摩尼 · 微咭微",
+          "desc": "如雪山清凉之智水与摩尼宝珠，涤荡炽盛烦恼与烦躁杂念。",
+          "highlight": false
+        },
+        {
+          "id": "manase",
+          "tag": "04 · 唯识核心靶点",
+          "roman": "Manase",
+          "tang": "摩那棲（末那识）",
+          "desc": "梵语 Manas 的位格形式，直指第七意识「末那识」——我执的发源地。",
+          "highlight": true
+        },
+        {
+          "id": "ucchusma",
+          "tag": "05 · 本尊真名",
+          "roman": "Ucchuṣma Guru",
+          "tang": "烏深暮 · 啒聿",
+          "desc": "呼请火头金刚本尊，以爆裂猛烈的三昧耶智慧火，焚毁一切染污。",
+          "highlight": false
+        },
+        {
+          "id": "humphat",
+          "tag": "06 · 摧破圆满",
+          "roman": "Hūṃ · Phaṭ · Svāhā",
+          "tang": "吽吽吽 · 泮泮泮泮泮 · 娑訶",
+          "desc": "「吽」凝集金刚定力，「泮」如雷霆劈裂魔障，「娑诃」令清净功德圆满成就。",
+          "highlight": false
+        }
+      ],
+      "cues": [
+        {
+          "tts_text": "如果把整段咒语拆开来看，开篇的嗡字与摩诃般啰，是在礼敬并唤醒金刚大威德力；醯摩尼与微咭微，象征清凉洗净炽热烦恼。",
+          "subtitle_text": "开篇「唵」与「摩訶般囉」唤醒金刚大力；「醯摩尼」象征清凉净垢。",
+          "highlight_id": "mahapra"
+        },
+        {
+          "tts_text": "紧接着，咒文里突然点出了一个在佛教哲学里极为关键的词：摩那栖，梵语叫作 Manase。",
+          "subtitle_text": "紧接着，咒文点出整部唯识学里最关键的字眼——「摩那棲」（Manase）。",
+          "highlight_id": "manase"
+        },
+        {
+          "tts_text": "然后连声呼请乌深暮，也就是秽迹金刚本尊，再以三声吽与五声泮劈裂障碍，回归娑诃圆满。为什么要专门点名 Manase 呢？",
+          "subtitle_text": "随后呼请本尊「烏深暮」，以「吽」「泮」劈裂障碍——为何要点名 Manase？",
+          "highlight_id": "ucchusma"
+        }
+      ]
+    },
+    {
+      "id": "scene_04_eight_consciousnesses",
+      "type": "layered_diagram",
+      "nav_label": "唯识八识",
+      "kicker": "第四幕 · 佛教唯识论",
+      "title": "唯识全景：人的「八识」心识地图",
+      "min_duration": 22.0,
+      "lead_in": 0.65,
+      "inter_cue_gap": 0.28,
+      "tail_pad": 1.0,
+      "layers": [
+        {
+          "name": "前五识（眼耳鼻舌身）",
+          "sanskrit": "Pañca-vijñāna",
+          "desc": "负责接收外在色、声、香、味、触五尘，好比感官的前线传感器。",
+          "highlight": false
+        },
+        {
+          "name": "第六意识",
+          "sanskrit": "Manovijñāna",
+          "desc": "日常的逻辑思考、记忆与善恶分别，睡觉或昏迷时会暂时中断。",
+          "highlight": false
+        },
+        {
+          "name": "第七末那识（Manas / Manase）",
+          "sanskrit": "Manas-vijñāna",
+          "desc": "「末那」即梵语 Manas，意为「意根」。它昼夜不停地恒审思量，死死抓着第八识为「我」。",
+          "pills": ["我痴", "我见", "我慢", "我爱"],
+          "highlight": true
+        },
+        {
+          "name": "第八阿赖耶识（藏识）",
+          "sanskrit": "Ālaya-vijñāna",
+          "desc": "生命最底层的数据库，含藏无始以来一切善恶业力的种子。",
+          "highlight": false
+        }
+      ],
+      "cues": [
+        {
+          "tts_text": "这就必须讲到佛教唯识论对人类心识的精密解剖：八识。最外层是眼耳鼻舌身这前五识，负责感知外界声色。",
+          "subtitle_text": "佛教唯识论将心识分为八层：最外层是眼耳鼻舌身「前五识」。",
+          "stage_step": 0
+        },
+        {
+          "tts_text": "往里一层是第六意识，也就是我们平时读书思考、做判断、讲道理的表层意识，但它在熟睡时就会停摆。",
+          "subtitle_text": "向内是「第六意识」，掌管日常思维分别，但在深眠时会暂歇。",
+          "stage_step": 1
+        },
+        {
+          "tts_text": "再往深处，就是第七末那识，梵语正是 Manas，咒语里的 Manase 就是它的呼唤形式。它是昼夜不停运转的自我中心，生起我痴、我见、我慢、我爱四大根本烦恼。",
+          "subtitle_text": "深处便是「第七末那识」（Manas/Manase）——昼夜执「我」，生起四大烦恼。",
+          "stage_step": 2
+        },
+        {
+          "tts_text": "而最底层则是第八阿赖耶识，像一座巨大的仓库，收藏着我们生生世世的一切业力种子。",
+          "subtitle_text": "最底层是「第八阿赖耶识」（Ālaya），含藏无始以来的一切业力种子。",
+          "stage_step": 3
+        }
+      ]
+    },
+    {
+      "id": "scene_05_manase_key",
+      "type": "focus_contrast",
+      "nav_label": "破执关口",
+      "kicker": "第五幕 · 直指核心",
+      "title": "为何 Manase 是修行的生死关口？",
+      "subtitle": "为什么道理都懂，烦恼依旧？因为病根在第七识",
+      "min_duration": 18.0,
+      "lead_in": 0.65,
+      "inter_cue_gap": 0.28,
+      "tail_pad": 1.0,
+      "columns": [
+        {
+          "badge": "表层 · 局限",
+          "title": "第六意识",
+          "body": "能听懂佛法、明白无常与无我，却只在表面理性打转，遇到顺逆境界时依然不由自主地愤怒或贪爱。",
+          "footer": "如水波表面暂时平静，深流未改"
+        },
+        {
+          "badge": "病根 · 我执枢纽",
+          "title": "第七末那识 (Manase)",
+          "body": "像一位时刻盯紧自我利益的隐形管家，执着第八识为永恒不变的「我」。经典里螺髻梵王的深重骄慢，正象征末那识的「我慢」堡垒。",
+          "footer": "染污的根源，也是轮回染净的开关"
+        },
+        {
+          "badge": "破局 · 智火直入",
+          "title": "Manase + Ucchuṣma",
+          "body": "咒文把 Manase 置于核心，随后以乌枢瑟摩智慧猛火与五声「泮」直劈第七识，把潜意识最深处的我执与垢染连根焚化。",
+          "footer": "不是压抑念头，而是照破我执根源"
+        }
+      ],
+      "cues": [
+        {
+          "tts_text": "很多人学佛或修行多年，明明第六意识上什么道理都懂，遇到诱惑或委屈时却还是管不住自己。",
+          "subtitle_text": "很多人第六意识明白一切道理，遇到境界依然管不住烦恼与习气。"
+        },
+        {
+          "tts_text": "原因就在于第七末那识 Manase，它像后台永远不关机的自我执着程序，正如螺髻梵王那般傲慢，筑起坚固的污秽壁垒。",
+          "subtitle_text": "根源正在第七末那识 Manase——后台永不关机的「自我执着」程序。"
+        },
+        {
+          "tts_text": "所以秽迹金刚咒直接唱出 Manase，再用乌枢瑟摩的金刚烈火与五声泮猛然照破，这正是以佛力与咒音直捣第七识的修心秘要。",
+          "subtitle_text": "咒文直呼 Manase 并以智火与「泮」声照破，直捣第七识我执根源。"
+        }
+      ]
+    },
+    {
+      "id": "scene_06_four_wisdoms",
+      "type": "transform_flow",
+      "nav_label": "转识成智",
+      "kicker": "第六幕 · 终极蜕变",
+      "title": "转识成智：八识如何化为「四智」？",
+      "axiom": "唯识宗心法：「六七因中转，五八果上圆」",
+      "min_duration": 20.0,
+      "lead_in": 0.65,
+      "inter_cue_gap": 0.28,
+      "tail_pad": 1.1,
+      "mappings": [
+        {
+          "from_title": "前五识",
+          "from_sub": "眼耳鼻舌身 · 染污受用",
+          "to_title": "成所作智",
+          "to_sub": "善巧利生 · 随缘应现",
+          "highlight": false
+        },
+        {
+          "from_title": "第六意识",
+          "from_sub": "分别计度 · 善恶妄想",
+          "to_title": "妙观察智",
+          "to_sub": "洞彻诸法 · 自在说法",
+          "highlight": false
+        },
+        {
+          "from_title": "第七末那识 (Manase)",
+          "from_sub": "恒审思量 · 我执我慢根源",
+          "to_title": "平等性智",
+          "to_sub": "破除我执 · 自他平等大悲",
+          "highlight": true
+        },
+        {
+          "from_title": "第八阿赖耶识",
+          "from_sub": "无明藏识 · 业种奔流",
+          "to_title": "大圆镜智",
+          "to_sub": "如大圆镜 · 映现万法清净",
+          "highlight": false
+        }
+      ],
+      "cues": [
+        {
+          "tts_text": "当污染的八识被智火彻底洗净，就迎来了唯识学最壮丽的境界：转识成智，八识转为四智。",
+          "subtitle_text": "当八识的垢染被智火洗净，便成就唯识学最高境界：转八识成四智。"
+        },
+        {
+          "tts_text": "其中，第六意识转为明察秋毫的妙观察智；而最关键的第七末那识 Manase，一旦破除我执，就立刻转化为无分别、同体大悲的平等性智。",
+          "subtitle_text": "第六识转「妙观察智」；第七末那识破除我执，转为大悲「平等性智」。"
+        },
+        {
+          "tts_text": "正所谓六七因中转，五八果上圆。当你在因地把第六识与第七末那识扭转清净，第八阿赖耶识便自然绽放为大圆镜智，前五识也圆满为成所作智。",
+          "subtitle_text": "「六七因中转，五八果上圆」——第八识现「大圆镜智」，前五识成「成所作智」。"
+        }
+      ]
+    },
+    {
+      "id": "scene_07_sanskrit_finale",
+      "type": "romanization_finale",
+      "nav_label": "梵语罗马音",
+      "kicker": "第七幕 · 回归梵音",
+      "title": "秽迹金刚咒 · 梵语罗马音全咒",
+      "lineage_note": "学术传承注：唐密「咈咶啒聿」在不同校勘与音译传承中，亦写作 bihuguru / dihaguru / bhur-kuṃ 等；manase 即对应「摩那棲」。",
+      "min_duration": 21.0,
+      "lead_in": 0.7,
+      "inter_cue_gap": 0.30,
+      "tail_pad": 1.3,
+      "rows": [
+        [
+          { "iast": "Oṃ", "tang": "唵", "highlight": false },
+          { "iast": "bhihau guru", "tang": "咈咶啒聿", "highlight": false },
+          { "iast": "mahā-pra", "tang": "摩訶般囉", "highlight": false },
+          { "iast": "hūṃ-nahu", "tang": "狠那得", "highlight": false }
+        ],
+        [
+          { "iast": "bucibu", "tang": "吻汁吻", "highlight": false },
+          { "iast": "himaṇi", "tang": "醯摩尼", "highlight": false },
+          { "iast": "vikivi", "tang": "微咭微", "highlight": false },
+          { "iast": "manase", "tang": "摩那棲 (第七意识)", "highlight": true }
+        ],
+        [
+          { "iast": "Oṃ", "tang": "唵", "highlight": false },
+          { "iast": "jaṭila", "tang": "斫急那", "highlight": false },
+          { "iast": "ucchuṣma", "tang": "烏深暮 (本尊)", "highlight": true },
+          { "iast": "guru", "tang": "啒聿", "highlight": false }
+        ],
+        [
+          { "iast": "hūṃ hūṃ hūṃ", "tang": "吽吽吽", "highlight": false },
+          { "iast": "phaṭ phaṭ phaṭ phaṭ phaṭ", "tang": "泮泮泮泮泮", "highlight": false },
+          { "iast": "svāhā", "tang": "娑訶", "highlight": false }
+        ]
+      ],
+      "cues": [
+        {
+          "tts_text": "最后，让我们带着唯识观照，回到古老的梵语罗马音。注意不同古今传承中，开头的咈咶啒聿，也常转写为 dihaguru 或 bihuguru 等。",
+          "subtitle_text": "带着唯识观照回归梵语罗马音（注：不同传承亦作 dihaguru / bihuguru）。"
+        },
+        {
+          "tts_text": "Oṃ，bhihau guru，mahā-pra，hūṃ-nahu，bucibu，himaṇi，vikivi，manase。",
+          "subtitle_text": "Oṃ bhihau guru mahā-pra hūṃ-nahu bucibu himaṇi vikivi manase."
+        },
+        {
+          "tts_text": "Oṃ，jaṭila，ucchuṣma，guru，hūṃ hūṃ hūṃ，phaṭ phaṭ phaṭ phaṭ phaṭ，svāhā。",
+          "subtitle_text": "Oṃ jaṭila ucchuṣma guru hūṃ hūṃ hūṃ phaṭ phaṭ phaṭ phaṭ phaṭ svāhā."
+        }
+      ]
+    },
+    {
+      "id": "scene_08_endcard",
+      "type": "endcard",
+      "nav_label": "圆满结语",
+      "kicker": "结语 · 密意归心",
+      "title": "以智火照破末那 · 转八识成四智",
+      "epigram": "以金刚智火照破末那我执\n转染污八识成清净四智菩提",
+      "sources": "《秽迹金刚说神通大满陀罗尼法术灵要门》（大正藏 T21 No. 1228）\n《成唯识论》 · 唐密古本与梵音罗马转写对照",
+      "min_duration": 8.0,
+      "lead_in": 0.6,
+      "inter_cue_gap": 0.25,
+      "tail_pad": 2.0,
+      "cues": [
+        {
+          "tts_text": "愿每一次持咒，都能照见念头深处的末那我执，化染为净，转识成智。",
+          "subtitle_text": "愿每一次持咒，皆能照破微细我执，化染为净，转识成智。"
+        }
+      ]
+    }
+  ]
+}
