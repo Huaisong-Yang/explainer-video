@@ -526,9 +526,11 @@ def render_all_scenes(
             str(bgm_wav),
             "-filter_complex",
             (
-                "[1:a]aresample=48000,volume=1.08[voice];"
-                "[2:a]aresample=48000,volume=0.22[bgm];"
-                "[voice][bgm]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[aout]"
+                "[1:a]aresample=48000,asplit=2[voice][voice_sc];"
+                "[2:a]aresample=48000,volume=0.34[bgm_pre];"
+                "[bgm_pre][voice_sc]sidechaincompress=threshold=0.02:ratio=4.5:attack=45:release=350[bgm_ducked];"
+                "[voice][bgm_ducked]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,"
+                "alimiter=limit=0.95[aout]"
             ),
             "-map",
             "0:v",

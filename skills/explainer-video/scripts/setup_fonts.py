@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Download SIL Open Font License (OFL) NotoSerifSC font for explainer-video.
+"""Download SIL Open Font License (OFL) fonts required by explainer-video.
 
-NotoSerifSC covers Simplified/Traditional Chinese (including rare Tang Esoteric
-mantra characters) as well as Sanskrit IAST diacritics (ā ī ū ṛ ṣ ś ṭ ḍ ṇ ñ ḥ ṃ).
+- NotoSerifSC-Regular.ttf: Covers Simplified/Traditional Chinese (including rare
+  Tang Esoteric mantra characters) and Sanskrit IAST diacritics.
+- YujiSyuku-Regular.ttf: Traditional calligraphic brush font for titles & chapter cards.
 """
 
 from __future__ import annotations
@@ -16,6 +17,9 @@ FONTS_DIR = Path(__file__).resolve().parent.parent / "resources" / "fonts"
 FONT_URLS = {
     "NotoSerifSC-Regular.ttf": (
         "https://github.com/google/fonts/raw/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf"
+    ),
+    "YujiSyuku-Regular.ttf": (
+        "https://github.com/google/fonts/raw/main/ofl/yujisyuku/YujiSyuku-Regular.ttf"
     ),
 }
 
@@ -38,7 +42,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Download open-source fonts for explainer-video")
     parser.add_argument("--force", action="store_true", help="Re-download existing fonts")
     args = parser.parse_args()
-    download_font("NotoSerifSC-Regular.ttf", force=args.force)
+    for fname in FONT_URLS:
+        download_font(fname, force=args.force)
 
 
 if __name__ == "__main__":
