@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+<title>Explainer Stage</title>
+<style>
+  @font-face {
+    font-family: 'NotoSerifSC';
+    src: url('/fonts/NotoSerifSC-Regular.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --bg-core: #09090C;
+    --bg-edge: #141118;
+    --card-bg: rgba(20, 18, 24, 0.80);
+    --card-border: rgba(223, 182, 104, 0.24);
+    --gold: #DFB668;
+    --gold-bright: #F8DF9F;
+    --gold-dim: rgba(223, 182, 104, 0.48);
+    --crimson: #D95338;
+    --crimson-glow: rgba(217, 83, 56, 0.34);
+    --jade: #66B8A3;
+    --text-main: #F4EFE4;
+    --text-muted: #B6AC9B;
+    --subtitle-bg: rgba(8, 8, 12, 0.82);
+    --font-cn: 'NotoSerifSC', 'STSong', 'SimSun', serif;
+    --font-calli: 'STKaiti', 'KaiTi', 'NotoSerifSC', serif;
+    --font-iast: 'Cambria', 'Georgia', 'NotoSerifSC', serif;
+  }
+
+  body[data-theme="midnight-cosmos"] {
+    --bg-core: #070B14;
+    --bg-edge: #0F172A;
+    --card-bg: rgba(15, 23, 42, 0.80);
+    --card-border: rgba(125, 211, 252, 0.26);
+    --gold: #7DD3FC;
+    --gold-bright: #E0F2FE;
+    --gold-dim: rgba(125, 211, 252, 0.45);
+    --crimson: #F59E0B;
+    --crimson-glow: rgba(245, 158, 11, 0.30);
+    --text-main: #F1F5F9;
+    --text-muted: #94A3B8;
+  }
+
+  body[data-theme="ink-slate"] {
+    --bg-core: #0E1113;
+    --bg-edge: #1A2024;
+    --card-bg: rgba(24, 29, 34, 0.82);
+    --card-border: rgba(203, 213, 225, 0.24);
+    --gold: #E2D4B7;
+    --gold-bright: #FAF3E3;
+    --gold-dim: rgba(226, 212, 183, 0.45);
+    --crimson: #E06D53;
+    --crimson-glow: rgba(224, 109, 83, 0.32);
+    --text-main: #F8FAFC;
+    --text-muted: #9CA3AF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: var(--bg-core);
+    color: var(--text-main);
+    font-family: var(--font-cn);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    background: radial-gradient(ellipse at 50% 44%, var(--bg-edge) 0%, var(--bg-core) 76%);
+    overflow: hidden;
+  }
+
+  #bg-image-layer {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+
+  #bg-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 45%, rgba(9, 9, 12, 0.32) 0%, rgba(9, 9, 12, 0.82) 82%),
+      linear-gradient(180deg, rgba(9, 9, 12, 0.65) 0%, rgba(9, 9, 12, 0.18) 28%, rgba(9, 9, 12, 0.22) 74%, rgba(9, 9, 12, 0.82) 100%);
+    pointer-events: none;
+  }
+
+  #particles {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    pointer-events: none;
+  }
+
+  /* Subtle frame lines */
+  .frame-border {
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(223, 182, 104, 0.12);
+    pointer-events: none;
+  }
+
+  /* Header HUD */
+  #hud-top {
+    position: absolute;
+    top: 30px;
+    left: 96px;
+    right: 96px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+  }
+
+  .hud-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 18px;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    opacity: 0.90;
+  }
+
+  .hud-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 10px var(--gold);
+  }
+
+  .hud-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .hud-chapter {
+    font-size: 17px;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+  }
+
+  .hud-dots {
+    display: flex;
+    gap: 8px;
+  }
+
+  .hud-step-dot {
+    width: 22px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(223, 182, 104, 0.20);
+  }
+
+  .hud-step-dot.done {
+    background: rgba(223, 182, 104, 0.52);
+  }
+
+  .hud-step-dot.active {
+    width: 40px;
+    background: var(--gold-bright);
+    box-shadow: 0 0 8px rgba(248, 223, 159, 0.65);
+  }
+
+  /* Main Scene Viewport */
+  #scene-root {
+    position: absolute;
+    top: 86px;
+    left: 96px;
+    right: 96px;
+    bottom: 132px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* Subtitle Bar */
+  #subtitle-bar {
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    max-width: 1520px;
+    padding: 12px 34px;
+    border-radius: 999px;
+    background: var(--subtitle-bg);
+    border: 1px solid rgba(223, 182, 104, 0.28);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    color: var(--text-main);
+    font-size: 29px;
+    line-height: 1.38;
+    letter-spacing: 0.04em;
+    text-align: center;
+    z-index: 20;
+    white-space: nowrap;
+  }
+
+  #fade-overlay {
+    position: absolute;
+    inset: 0;
+    background: #050507;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  /* Shared Typography & Cards */
+  .section-kicker {
+    font-size: 19px;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: var(--font-calli);
+    font-size: 54px;
+    line-height: 1.18;
+    letter-spacing: 0.06em;
+    color: var(--gold-bright);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  }
+
+  .section-subtitle {
+    margin-top: 10px;
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .gold-rule {
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 18px 0 24px 0;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 22px 26px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+  }
+
+  /* Scene 1: Title + Tang Mantra */
+  .title-mantra-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .mantra-header {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .mantra-main-title {
+    font-family: var(--font-calli);
+    font-size: 74px;
+    letter-spacing: 0.12em;
+    color: var(--gold-bright);
+    text-shadow: 0 0 36px rgba(223, 182, 104, 0.35), 0 6px 24px rgba(0,0,0,0.75);
+  }
+
+  .mantra-sub-title {
+    margin-top: 10px;
+    font-size: 26px;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+  }
+
+  .mantra-grid {
+    width: 100%;
+    max-width: 1620px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+    z-index: 2;
+  }
+
+  .mantra-chip {
+    background: rgba(18, 16, 22, 0.84);
+    border: 1px solid rgba(223, 182, 104, 0.24);
+    border-radius: 14px;
+    padding: 18px 14px;
+    text-align: center;
+    position: relative;
+    transition: none;
+  }
+
+  .mantra-chip.active {
+    border-color: var(--gold-bright);
+    background: rgba(45, 34, 22, 0.92);
+    box-shadow: 0 0 28px rgba(223, 182, 104, 0.36);
+  }
+
+  .mantra-chip.accent {
+    border-color: rgba(217, 83, 56, 0.65);
+  }
+
+  .mantra-chip.accent.active {
+    border-color: #FF8C69;
+    background: rgba(56, 22, 18, 0.92);
+    box-shadow: 0 0 32px rgba(217, 83, 56, 0.50);
+  }
+
+  .mantra-tang {
+    font-family: var(--font-cn);
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--gold-bright);
+    line-height: 1.3;
+  }
+
+  .mantra-gloss {
+    margin-top: 8px;
+    font-size: 19px;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .mantra-chip.active .mantra-gloss {
+    color: var(--text-main);
+  }
+
+  .mantra-note-pill {
+    padding: 10px 26px;
+    border-radius: 999px;
+    border: 1px solid rgba(223, 182, 104, 0.25);
+    background: rgba(16, 14, 20, 0.72);
+    font-size: 20px;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+
+  /* Scene 2: Narrative Split */
+  .split-layout {
+    display: grid;
+    grid-template-columns: 42% 58%;
+    gap: 54px;
+    align-items: center;
+    height: 100%;
+  }
+
+  .emblem-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 680px;
+    background: radial-gradient(circle at 50% 50%, rgba(223, 182, 104, 0.09) 0%, rgba(12, 11, 16, 0.55) 72%);
+    border: 1px solid rgba(223, 182, 104, 0.20);
+    border-radius: 24px;
+    position: relative;
+    padding: 30px;
+  }
+
+  .emblem-caption {
+    margin-top: 18px;
+    font-size: 21px;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    text-align: center;
+  }
+
+  .narrative-points {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .point-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 18px 24px;
+  }
+
+  .point-card.active {
+    border-left-color: var(--crimson);
+    border-color: rgba(223, 182, 104, 0.55);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  .point-heading {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--gold-bright);
+    margin-bottom: 6px;
+  }
+
+  .point-body {
+    font-size: 21px;
+    line-height: 1.55;
+    color: var(--text-main);
+  }
+
+  .quote-callout {
+    margin-top: 10px;
+    padding: 18px 24px;
+    border-radius: 12px;
+    background: rgba(217, 83, 56, 0.10);
+    border: 1px solid rgba(217, 83, 56, 0.42);
+    font-size: 21px;
+    line-height: 1.55;
+    color: #F8DDD4;
+  }
+
+  /* Scene 3: Phrase Breakdown */
+  .breakdown-grid {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .bk-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 255px;
+    position: relative;
+  }
+
+  .bk-card.focal {
+    border-color: rgba(217, 83, 56, 0.55);
+    background: rgba(34, 18, 18, 0.84);
+  }
+
+  .bk-card.active {
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 34px rgba(223, 182, 104, 0.34);
+  }
+
+  .bk-card.focal.active {
+    border-color: #FF8C69;
+    box-shadow: 0 0 38px rgba(217, 83, 56, 0.55);
+  }
+
+  .bk-tag {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(223, 182, 104, 0.14);
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .bk-card.focal .bk-tag {
+    background: rgba(217, 83, 56, 0.24);
+    color: #FFA082;
+  }
+
+  .bk-roman {
+    font-family: var(--font-iast);
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--gold-bright);
+  }
+
+  .bk-tang {
+    margin-top: 4px;
+    font-size: 23px;
+    color: var(--text-muted);
+  }
+
+  .bk-desc {
+    margin-top: 14px;
+    font-size: 20px;
+    line-height: 1.52;
+    color: var(--text-main);
+  }
+
+  /* Scene 4: Layered Diagram (Eight Consciousnesses) */
+  .layers-layout {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    gap: 44px;
+    align-items: center;
+  }
+
+  .layers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .layer-item {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 16px 22px;
+  }
+
+  .layer-item.focal {
+    border-color: rgba(217, 83, 56, 0.65);
+    background: rgba(42, 18, 16, 0.88);
+  }
+
+  .layer-item.active {
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 26px rgba(223, 182, 104, 0.30);
+  }
+
+  .layer-item.focal.active {
+    border-color: #FF8C69;
+    box-shadow: 0 0 32px rgba(217, 83, 56, 0.48);
+  }
+
+  .layer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+
+  .layer-name {
+    font-size: 25px;
+    font-weight: 600;
+    color: var(--gold-bright);
+  }
+
+  .layer-item.focal .layer-name {
+    color: #FFA082;
+  }
+
+  .layer-sanskrit {
+    font-family: var(--font-iast);
+    font-size: 20px;
+    color: var(--gold);
+  }
+
+  .layer-text {
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--text-main);
+  }
+
+  .klesha-pill-row {
+    margin-top: 8px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .klesha-pill {
+    font-size: 16px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    background: rgba(217, 83, 56, 0.22);
+    border: 1px solid rgba(217, 83, 56, 0.45);
+    color: #FFD4C7;
+  }
+
+  /* Scene 5: Focus Contrast */
+  .contrast-grid {
+    margin-top: 26px;
+    display: grid;
+    grid-template-columns: 1fr 70px 1.15fr 70px 1fr;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .contrast-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 30px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 450px;
+  }
+
+  .contrast-card.focal {
+    background: rgba(44, 18, 16, 0.90);
+    border: 2px solid rgba(217, 83, 56, 0.72);
+    box-shadow: 0 0 42px rgba(217, 83, 56, 0.26);
+  }
+
+  .contrast-card.breakthrough {
+    background: rgba(34, 28, 16, 0.88);
+    border: 2px solid rgba(223, 182, 104, 0.70);
+    box-shadow: 0 0 38px rgba(223, 182, 104, 0.22);
+  }
+
+  .contrast-badge {
+    font-size: 16px;
+    letter-spacing: 0.16em;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .contrast-card.focal .contrast-badge {
+    color: #FF9E80;
+  }
+
+  .contrast-title {
+    font-family: var(--font-calli);
+    font-size: 38px;
+    color: var(--gold-bright);
+    margin-bottom: 14px;
+  }
+
+  .contrast-body {
+    font-size: 22px;
+    line-height: 1.62;
+    color: var(--text-main);
+  }
+
+  .contrast-foot {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(223, 182, 104, 0.18);
+    font-size: 19px;
+    color: var(--text-muted);
+  }
+
+  .arrow-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Scene 6: Transform Flow (8 Consciousnesses -> 4 Wisdoms) */
+  .flow-stage {
+    margin-top: 18px;
+    position: relative;
+    width: 100%;
+    height: 550px;
+  }
+
+  .flow-col-left, .flow-col-right {
+    position: absolute;
+    top: 0;
+    width: 520px;
+    height: 520px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .flow-col-left { left: 0; }
+  .flow-col-right { right: 0; }
+
+  .flow-node {
+    height: 112px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 16px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .flow-node.focal-left {
+    border-color: rgba(217, 83, 56, 0.72);
+    background: rgba(44, 18, 16, 0.90);
+  }
+
+  .flow-node.focal-right {
+    border-color: rgba(248, 223, 159, 0.85);
+    background: rgba(46, 36, 18, 0.92);
+    box-shadow: 0 0 30px rgba(223, 182, 104, 0.34);
+  }
+
+  .flow-node-title {
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--gold-bright);
+  }
+
+  .flow-node-sub {
+    margin-top: 5px;
+    font-size: 19px;
+    color: var(--text-muted);
+  }
+
+  .flow-node.focal-right .flow-node-sub {
+    color: #F5E7C6;
+  }
+
+  .flow-center-pillar {
+    position: absolute;
+    left: 50%;
+    top: 40px;
+    transform: translateX(-50%);
+    width: 170px;
+    height: 440px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(223,182,104,0.16), rgba(217,83,56,0.18), rgba(223,182,104,0.16));
+    border: 1px solid rgba(223, 182, 104, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    z-index: 3;
+    box-shadow: 0 0 40px rgba(223, 182, 104, 0.16);
+  }
+
+  .flow-pillar-text {
+    font-family: var(--font-calli);
+    font-size: 40px;
+    line-height: 1.3;
+    color: var(--gold-bright);
+    writing-mode: vertical-rl;
+    letter-spacing: 0.25em;
+  }
+
+  .flow-axiom-bar {
+    margin-top: 12px;
+    text-align: center;
+    padding: 14px 28px;
+    border-radius: 12px;
+    background: rgba(223, 182, 104, 0.10);
+    border: 1px solid rgba(223, 182, 104, 0.32);
+    font-size: 24px;
+    letter-spacing: 0.12em;
+    color: var(--gold-bright);
+  }
+
+  /* Scene 7: Sanskrit Romanization Finale */
+  .roman-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+  }
+
+  .roman-lines {
+    width: 100%;
+    max-width: 1620px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .roman-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .roman-token {
+    padding: 16px 26px;
+    border-radius: 14px;
+    background: rgba(18, 16, 22, 0.85);
+    border: 1px solid rgba(223, 182, 104, 0.24);
+    text-align: center;
+    min-width: 170px;
+  }
+
+  .roman-token.highlight {
+    border-color: rgba(217, 83, 56, 0.65);
+    background: rgba(46, 18, 16, 0.86);
+  }
+
+  .roman-token.active {
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 30px rgba(248, 223, 159, 0.38);
+    background: rgba(48, 36, 20, 0.94);
+  }
+
+  .roman-token.highlight.active {
+    border-color: #FF8C69;
+    box-shadow: 0 0 34px rgba(217, 83, 56, 0.56);
+    background: rgba(68, 22, 18, 0.94);
+  }
+
+  .roman-iast {
+    font-family: var(--font-iast);
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--gold-bright);
+  }
+
+  .roman-token.highlight .roman-iast {
+    color: #FFB099;
+  }
+
+  .roman-tang-sub {
+    margin-top: 6px;
+    font-size: 19px;
+    letter-spacing: 0.10em;
+    color: var(--text-muted);
+  }
+
+  .lineage-note {
+    margin-top: 6px;
+    padding: 12px 26px;
+    border-radius: 10px;
+    background: rgba(16, 14, 20, 0.78);
+    border: 1px solid rgba(223, 182, 104, 0.22);
+    font-size: 19px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+
+  /* Scene 8: Endcard */
+  .endcard-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    position: relative;
+  }
+
+  .endcard-epigram {
+    font-family: var(--font-calli);
+    font-size: 56px;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    color: var(--gold-bright);
+    text-shadow: 0 0 36px rgba(223, 182, 104, 0.35);
+    max-width: 1420px;
+    white-space: pre-line;
+  }
+
+  .endcard-divider {
+    width: 180px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 34px auto;
+  }
+
+  .endcard-sources {
+    font-size: 23px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    white-space: pre-line;
+  }
+</style>
+</head>
+<body data-theme="tang-gold">
+<div id="stage">
+  <div id="bg-image-layer"></div>
+  <div id="bg-scrim"></div>
+  <canvas id="particles" width="1920" height="1080"></canvas>
+  <div class="frame-border"></div>
+
+  <div id="hud-top">
+    <div class="hud-brand">
+      <span class="hud-dot"></span>
+      <span id="hud-series">密藏唯识讲记</span>
+    </div>
+    <div class="hud-progress-wrap">
+      <span class="hud-chapter" id="hud-chapter">01 / 08</span>
+      <div class="hud-dots" id="hud-dots"></div>
+    </div>
+  </div>
+
+  <div id="scene-root"></div>
+  <div id="subtitle-bar" style="display:none;"></div>
+  <div id="fade-overlay"></div>
+</div>
+
+<script>
+(function() {
+  const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+  const easeOutCubic = t => 1 - Math.pow(1 - clamp(t), 3);
+  const lerp = (a, b, t) => a + (b - a) * clamp(t);
+
+  // Deterministic PRNG for golden incense dust particles
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function() {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const PARTICLE_COUNT = 54;
+  const rng = mulberry32(20261209);
+  const PARTICLES = Array.from({ length: PARTICLE_COUNT }, () => ({
+    x: rng() * 1920,
+    y: rng() * 1080,
+    r: 1.0 + rng() * 2.4,
+    speedY: 9 + rng() * 18,
+    driftAmp: 10 + rng() * 22,
+    driftFreq: 0.25 + rng() * 0.55,
+    phase: rng() * Math.PI * 2,
+    alpha: 0.14 + rng() * 0.36
+  }));
+
+  const pCanvas = document.getElementById('particles');
+  const pCtx = pCanvas.getContext('2d');
+
+  function drawParticles(timeSec) {
+    pCtx.clearRect(0, 0, 1920, 1080);
+    for (const p of PARTICLES) {
+      const y = ((p.y - timeSec * p.speedY) % 1080 + 1080) % 1080;
+      const x = p.x + Math.sin(timeSec * p.driftFreq + p.phase) * p.driftAmp;
+      const pulse = 0.7 + 0.3 * Math.sin(timeSec * 1.1 + p.phase);
+      pCtx.beginPath();
+      pCtx.arc(x, y, p.r, 0, Math.PI * 2);
+      pCtx.fillStyle = `rgba(248, 223, 159, ${(p.alpha * pulse).toFixed(3)})`;
+      pCtx.fill();
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  let STORYBOARD = null;
+  let MANIFEST = null;
+
+  function renderEmblemSVG(kind, timeSec) {
+    const rotSlow = (timeSec * 8) % 360;
+    const rotRev = (-timeSec * 5) % 360;
+    const pulse = 0.85 + 0.15 * Math.sin(timeSec * 1.8);
+    const drawProg = easeOutCubic(timeSec / 1.8);
+    const dashOffset = (1 - drawProg) * 600;
+
+    if (kind === 'vajra_flame') {
+      return `
+        <svg width="460" height="460" viewBox="0 0 460 460" fill="none">
+          <defs>
+            <radialGradient id="vg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#D95338" stop-opacity="${0.42 * pulse}"/>
+              <stop offset="55%" stop-color="#DFB668" stop-opacity="${0.18 * pulse}"/>
+              <stop offset="100%" stop-color="#09090C" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="230" cy="230" r="210" fill="url(#vg)"/>
+          <g transform="rotate(${rotSlow} 230 230)">
+            <circle cx="230" cy="230" r="178" stroke="#DFB668" stroke-opacity="0.38" stroke-width="1.5" stroke-dasharray="10 8"/>
+            <circle cx="230" cy="230" r="150" stroke="#D95338" stroke-opacity="0.48" stroke-width="1.5"/>
+          </g>
+          <g transform="rotate(${rotRev} 230 230)">
+            <polygon points="230,68 370,310 90,310" stroke="#DFB668" stroke-opacity="0.32" stroke-width="1.4" fill="none"/>
+            <polygon points="230,392 370,150 90,150" stroke="#DFB668" stroke-opacity="0.32" stroke-width="1.4" fill="none"/>
+          </g>
+          <!-- Stylized Five-Pronged Vajra + Flame Aura -->
+          <path d="M230 96 C248 134, 248 168, 230 198 C212 168, 212 134, 230 96 Z"
+                stroke="#F8DF9F" stroke-width="2.6" fill="rgba(223,182,104,0.16)"
+                stroke-dasharray="600" stroke-dashoffset="${dashOffset}"/>
+          <path d="M230 364 C248 326, 248 292, 230 262 C212 292, 212 326, 230 364 Z"
+                stroke="#F8DF9F" stroke-width="2.6" fill="rgba(223,182,104,0.16)"
+                stroke-dasharray="600" stroke-dashoffset="${dashOffset}"/>
+          <path d="M230 108 C186 130, 174 176, 212 204 M230 108 C274 130, 286 176, 248 204"
+                stroke="#DFB668" stroke-width="2.2" fill="none" stroke-dasharray="600" stroke-dashoffset="${dashOffset}"/>
+          <path d="M230 352 C186 330, 174 284, 212 256 M230 352 C274 330, 286 284, 248 256"
+                stroke="#DFB668" stroke-width="2.2" fill="none" stroke-dasharray="600" stroke-dashoffset="${dashOffset}"/>
+          <circle cx="230" cy="230" r="30" stroke="#F8DF9F" stroke-width="2.5" fill="rgba(217,83,56,0.28)"/>
+          <circle cx="230" cy="230" r="11" fill="#F8DF9F"/>
+          <!-- Flame tongues -->
+          <path d="M230 48 C264 96, 336 120, 344 186 C352 246, 314 316, 230 398 C146 316, 108 246, 116 186 C124 120, 196 96, 230 48 Z"
+                stroke="#D95338" stroke-opacity="0.72" stroke-width="2" fill="none"
+                stroke-dasharray="1100" stroke-dashoffset="${(1 - drawProg) * 1100}"/>
+        </svg>`;
+    }
+
+    return `
+      <svg width="440" height="440" viewBox="0 0 440 440" fill="none">
+        <g transform="rotate(${rotSlow} 220 220)">
+          <circle cx="220" cy="220" r="175" stroke="#DFB668" stroke-opacity="0.42" stroke-width="2" stroke-dasharray="12 8"/>
+          <circle cx="220" cy="220" r="120" stroke="#DFB668" stroke-opacity="0.65" stroke-width="2"/>
+          <circle cx="220" cy="220" r="42" stroke="#F8DF9F" stroke-width="2.5"/>
+          <line x1="220" y1="45" x2="220" y2="395" stroke="#DFB668" stroke-opacity="0.55" stroke-width="2"/>
+          <line x1="45" y1="220" x2="395" y2="220" stroke="#DFB668" stroke-opacity="0.55" stroke-width="2"/>
+          <line x1="96" y1="96" x2="344" y2="344" stroke="#DFB668" stroke-opacity="0.45" stroke-width="2"/>
+          <line x1="344" y1="96" x2="96" y2="344" stroke="#DFB668" stroke-opacity="0.45" stroke-width="2"/>
+        </g>
+      </svg>`;
+  }
+
+  function renderConsciousnessSVG(timeSec, activeLayerIdx) {
+    const layers = [
+      { r: 256, label: '前五识 (眼耳鼻舌身)', sub: 'Sensory', color: '#8D8475', stroke: 1.6 },
+      { r: 202, label: '第六意识 (分别思维)', sub: 'Manovijñāna', color: '#DFB668', stroke: 2.0 },
+      { r: 146, label: '第七末那识 (Manas)', sub: '恒审思量 · 我执根源', color: '#E86143', stroke: 3.4 },
+      { r: 74,  label: '第八阿赖耶识', sub: 'Ālaya 藏识', color: '#F8DF9F', stroke: 2.4 }
+    ];
+    const pulse = 0.85 + 0.15 * Math.sin(timeSec * 2.2);
+    const rot = (timeSec * 6) % 360;
+
+    let svg = `<svg width="620" height="580" viewBox="0 0 620 580" fill="none">
+      <defs>
+        <radialGradient id="manasGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#D95338" stop-opacity="${0.42 * pulse}"/>
+          <stop offset="70%" stop-color="#D95338" stop-opacity="0.10"/>
+          <stop offset="100%" stop-color="#09090C" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="310" cy="290" r="250" fill="url(#manasGlow)"/>
+      <g transform="rotate(${rot} 310 290)">
+        <circle cx="310" cy="290" r="265" stroke="rgba(223,182,104,0.18)" stroke-width="1" stroke-dasharray="6 10"/>
+      </g>`;
+
+    layers.forEach((L, idx) => {
+      const reveal = easeOutCubic((timeSec - idx * 0.25) / 0.7);
+      const rScaled = L.r * (0.72 + 0.28 * reveal);
+      const isFocused = (activeLayerIdx === idx) || (idx === 2);
+      const sw = isFocused ? L.stroke + 1.4 : L.stroke;
+      const fillOp = idx === 2 ? 0.22 : (idx === 3 ? 0.18 : 0.08);
+
+      svg += `<circle cx="310" cy="290" r="${rScaled.toFixed(1)}"
+        stroke="${L.color}" stroke-width="${sw}"
+        stroke-opacity="${(0.45 + 0.55 * reveal).toFixed(2)}"
+        fill="${L.color}" fill-opacity="${(fillOp * reveal).toFixed(2)}" />`;
+    });
+
+    // Crisp horizontal callout labels positioned cleanly without overlap
+    const labelSpecs = [
+      { y: 54,  ly: 72,  txt: '前五识 · 眼耳鼻舌身', col: '#C4B9A6' },
+      { y: 112, ly: 122, txt: '第六意识 · 表层思维分别', col: '#DFB668' },
+      { y: 170, ly: 176, txt: '第七末那识 (Manas / Manase)', col: '#FF9E80' },
+      { y: 290, ly: 290, txt: '第八阿赖耶识 (Ālaya)', col: '#F8DF9F' }
+    ];
+
+    labelSpecs.forEach((sp, idx) => {
+      const op = easeOutCubic((timeSec - 0.3 - idx * 0.22) / 0.5);
+      if (idx === 3) {
+        svg += `<text x="310" y="286" text-anchor="middle" fill="#F8DF9F" font-size="18" font-weight="600" opacity="${op.toFixed(2)}">第八阿赖耶识</text>
+                <text x="310" y="310" text-anchor="middle" fill="#DFB668" font-size="15" opacity="${op.toFixed(2)}">Ālaya · 种子库</text>`;
+      } else {
+        const yOff = 290 - layers[idx].r;
+        const fSize = idx === 2 ? 16.5 : 17;
+        svg += `<text x="310" y="${(yOff + 27).toFixed(1)}" text-anchor="middle" fill="${sp.col}" font-size="${fSize}" font-weight="${idx === 2 ? 700 : 500}" opacity="${op.toFixed(2)}">${escapeHtml(sp.txt)}</text>`;
+      }
+    });
+
+    svg += `</svg>`;
+    return svg;
+  }
+
+  function renderScene1TitleMantra(scene, timeSec, cueIdx) {
+    const phrases = scene.phrases || [];
+    const headerOp = easeOutCubic(timeSec / 0.6);
+    const activeIdx = cueIdx >= 0 ? Math.min(phrases.length - 1, Math.floor((cueIdx / Math.max(1, (scene.cues || []).length)) * phrases.length)) : -1;
+
+    const chipsHtml = phrases.map((p, i) => {
+      const delay = 0.25 + i * 0.06;
+      const prog = easeOutCubic((timeSec - delay) / 0.45);
+      const ty = lerp(18, 0, prog);
+      const isHighlight = !!p.highlight;
+      const isCueActive = (cueIdx >= 1 && i >= activeIdx - 1 && i <= activeIdx + 2) || (cueIdx >= 2 && isHighlight);
+      return `<div class="mantra-chip ${isHighlight ? 'accent' : ''} ${isCueActive ? 'active' : ''}"
+                   style="opacity:${prog.toFixed(3)}; transform:translateY(${ty.toFixed(1)}px);">
+        <div class="mantra-tang">${escapeHtml(p.tang)}</div>
+        <div class="mantra-gloss">${escapeHtml(p.gloss)}</div>
+      </div>`;
+    }).join('');
+
+    return `
+      <div class="title-mantra-wrap">
+        <div class="mantra-header" style="opacity:${headerOp.toFixed(3)};">
+          <div class="section-kicker">${escapeHtml(scene.kicker || '唐密古音 · 汉字谐音')}</div>
+          <div class="mantra-main-title">${escapeHtml(scene.title)}</div>
+          <div class="mantra-sub-title">${escapeHtml(scene.subtitle || '')}</div>
+        </div>
+        <div class="mantra-grid">${chipsHtml}</div>
+        <div class="mantra-note-pill" style="opacity:${easeOutCubic((timeSec - 0.9) / 0.5).toFixed(3)};">
+          ${escapeHtml(scene.footnote || '《秽迹金刚说神通大满陀罗尼法术灵要门》 · 四十三字古本')}
+        </div>
+      </div>`;
+  }
+
+  function renderScene2NarrativeSplit(scene, timeSec, cueIdx) {
+    const points = scene.points || [];
+    const leftOp = easeOutCubic(timeSec / 0.65);
+    const pointsHtml = points.map((pt, i) => {
+      const prog = easeOutCubic((timeSec - 0.2 - i * 0.2) / 0.5);
+      const tx = lerp(24, 0, prog);
+      const active = cueIdx === i;
+      return `<div class="point-card ${active ? 'active' : ''}" style="opacity:${prog.toFixed(3)}; transform:translateX(${tx.toFixed(1)}px);">
+        <div class="point-heading">${escapeHtml(pt.heading)}</div>
+        <div class="point-body">${escapeHtml(pt.body)}</div>
+      </div>`;
+    }).join('');
+
+    const quoteProg = easeOutCubic((timeSec - 0.85) / 0.5);
+    return `
+      <div class="split-layout">
+        <div class="emblem-panel" style="opacity:${leftOp.toFixed(3)};">
+          ${renderEmblemSVG(scene.emblem || 'vajra_flame', timeSec)}
+          <div class="emblem-caption">${escapeHtml(scene.emblem_caption || '乌枢瑟摩明王 · 智火焚秽')}</div>
+        </div>
+        <div>
+          <div class="section-kicker">${escapeHtml(scene.kicker || '')}</div>
+          <div class="section-title">${escapeHtml(scene.title)}</div>
+          <div class="gold-rule"></div>
+          <div class="narrative-points">${pointsHtml}</div>
+          ${scene.quote ? `<div class="quote-callout" style="opacity:${quoteProg.toFixed(3)};">${escapeHtml(scene.quote)}</div>` : ''}
+        </div>
+      </div>`;
+  }
+
+  function renderScene3PhraseBreakdown(scene, timeSec, cueIdx) {
+    const items = scene.items || [];
+    const cardsHtml = items.map((item, i) => {
+      const prog = easeOutCubic((timeSec - 0.15 - i * 0.12) / 0.5);
+      const ty = lerp(22, 0, prog);
+      const cueObj = (scene.cues || [])[cueIdx];
+      const activeById = cueObj && cueObj.highlight_id && cueObj.highlight_id === item.id;
+      const activeFallback = !cueObj?.highlight_id && (cueIdx === i);
+      const isActive = activeById || activeFallback;
+      return `<div class="bk-card ${item.highlight ? 'focal' : ''} ${isActive ? 'active' : ''}"
+                   style="opacity:${prog.toFixed(3)}; transform:translateY(${ty.toFixed(1)}px) scale(${isActive ? 1.02 : 1.0});">
+        <div>
+          <div class="bk-tag">${escapeHtml(item.tag || '')}</div>
+          <div class="bk-roman">${escapeHtml(item.roman)}</div>
+          <div class="bk-tang">${escapeHtml(item.tang)}</div>
+        </div>
+        <div class="bk-desc">${escapeHtml(item.desc)}</div>
+      </div>`;
+    }).join('');
+
+    return `
+      <div>
+        <div class="section-kicker">${escapeHtml(scene.kicker || '')}</div>
+        <div class="section-title">${escapeHtml(scene.title)}</div>
+        <div class="section-subtitle">${escapeHtml(scene.subtitle || '')}</div>
+        <div class="breakdown-grid">${cardsHtml}</div>
+      </div>`;
+  }
+
+  function renderScene4LayeredDiagram(scene, timeSec, cueIdx) {
+    const layers = scene.layers || [];
+    const cueObj = (scene.cues || [])[cueIdx] || {};
+    const activeLayerIdx = typeof cueObj.stage_step === 'number' ? cueObj.stage_step : -1;
+
+    const listHtml = layers.map((ly, i) => {
+      const prog = easeOutCubic((timeSec - 0.15 - i * 0.15) / 0.5);
+      const active = activeLayerIdx === i;
+      const pills = (ly.pills || []).map(p => `<span class="klesha-pill">${escapeHtml(p)}</span>`).join('');
+      return `<div class="layer-item ${ly.highlight ? 'focal' : ''} ${active ? 'active' : ''}" style="opacity:${prog.toFixed(3)};">
+        <div class="layer-head">
+          <span class="layer-name">${escapeHtml(ly.name)}</span>
+          <span class="layer-sanskrit">${escapeHtml(ly.sanskrit || '')}</span>
+        </div>
+        <div class="layer-text">${escapeHtml(ly.desc)}</div>
+        ${pills ? `<div class="klesha-pill-row">${pills}</div>` : ''}
+      </div>`;
+    }).join('');
+
+    return `
+      <div>
+        <div class="section-kicker">${escapeHtml(scene.kicker || '')}</div>
+        <div class="section-title" style="margin-bottom:14px;">${escapeHtml(scene.title)}</div>
+        <div class="layers-layout">
+          <div style="display:flex; justify-content:center; align-items:center;">
+            ${renderConsciousnessSVG(timeSec, activeLayerIdx)}
+          </div>
+          <div class="layers-list">${listHtml}</div>
+        </div>
+      </div>`;
+  }
+
+  function renderScene5FocusContrast(scene, timeSec, cueIdx) {
+    const cols = scene.columns || [];
+    const arrowSvg = `<svg width="64" height="44" viewBox="0 0 64 44" fill="none">
+      <path d="M6 22 H52 M40 10 L54 22 L40 34" stroke="#DFB668" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+
+    const c0 = cols[0] || {};
+    const c1 = cols[1] || {};
+    const c2 = cols[2] || {};
+    const p0 = easeOutCubic((timeSec - 0.15) / 0.55);
+    const p1 = easeOutCubic((timeSec - 0.45) / 0.55);
+    const p2 = easeOutCubic((timeSec - 0.75) / 0.55);
+
+    const cardHtml = (c, cls, prog, active) => `
+      <div class="contrast-card ${cls}" style="opacity:${prog.toFixed(3)}; transform:translateY(${lerp(20, 0, prog).toFixed(1)}px); ${active ? 'box-shadow:0 0 44px rgba(248,223,159,0.28);' : ''}">
+        <div>
+          <div class="contrast-badge">${escapeHtml(c.badge || '')}</div>
+          <div class="contrast-title">${escapeHtml(c.title || '')}</div>
+          <div class="contrast-body">${escapeHtml(c.body || '')}</div>
+        </div>
+        <div class="contrast-foot">${escapeHtml(c.footer || '')}</div>
+      </div>`;
+
+    return `
+      <div>
+        <div class="section-kicker">${escapeHtml(scene.kicker || '')}</div>
+        <div class="section-title">${escapeHtml(scene.title)}</div>
+        <div class="section-subtitle">${escapeHtml(scene.subtitle || '')}</div>
+        <div class="contrast-grid">
+          ${cardHtml(c0, '', p0, cueIdx === 0)}
+          <div class="arrow-col" style="opacity:${p1.toFixed(3)};">${arrowSvg}</div>
+          ${cardHtml(c1, 'focal', p1, cueIdx === 1)}
+          <div class="arrow-col" style="opacity:${p2.toFixed(3)};">${arrowSvg}</div>
+          ${cardHtml(c2, 'breakthrough', p2, cueIdx >= 2)}
+        </div>
+      </div>`;
+  }
+
+  function renderScene6TransformFlow(scene, timeSec, cueIdx) {
+    const mappings = scene.mappings || [];
+    const leftHtml = mappings.map((m, i) => {
+      const p = easeOutCubic((timeSec - 0.15 - i * 0.12) / 0.45);
+      const isFocal = !!m.highlight;
+      return `<div class="flow-node ${isFocal ? 'focal-left' : ''}" style="opacity:${p.toFixed(3)};">
+        <div class="flow-node-title">${escapeHtml(m.from_title)}</div>
+        <div class="flow-node-sub">${escapeHtml(m.from_sub)}</div>
+      </div>`;
+    }).join('');
+
+    const rightHtml = mappings.map((m, i) => {
+      const p = easeOutCubic((timeSec - 0.55 - i * 0.14) / 0.5);
+      const isFocal = !!m.highlight;
+      return `<div class="flow-node ${isFocal ? 'focal-right' : ''}" style="opacity:${p.toFixed(3)};">
+        <div class="flow-node-title">${escapeHtml(m.to_title)}</div>
+        <div class="flow-node-sub">${escapeHtml(m.to_sub)}</div>
+      </div>`;
+    }).join('');
+
+    // Animated SVG bezier connectors connecting x=520..778 and x=950..1208 across 1728px width
+    const ys = [56, 192, 328, 464];
+    let paths = '';
+    ys.forEach((y, i) => {
+      const m = mappings[i] || {};
+      const prog = easeOutCubic((timeSec - 0.45 - i * 0.16) / 0.75);
+      const col = m.highlight ? '#FF9E80' : '#DFB668';
+      const sw = m.highlight ? 3.8 : 2.2;
+      const d1 = `M 522 ${y} C 640 ${y}, 670 260, 776 260`;
+      const d2 = `M 952 260 C 1058 260, 1088 ${y}, 1206 ${y}`;
+      paths += `<path d="${d1}" stroke="${col}" stroke-width="${sw}" stroke-opacity="${(0.35 + 0.65 * prog).toFixed(2)}" fill="none" stroke-dasharray="450" stroke-dashoffset="${((1 - prog) * 450).toFixed(1)}"/>`;
+      paths += `<path d="${d2}" stroke="${col}" stroke-width="${sw}" stroke-opacity="${(0.35 + 0.65 * prog).toFixed(2)}" fill="none" stroke-dasharray="450" stroke-dashoffset="${((1 - prog) * 450).toFixed(1)}"/>`;
+      if (prog > 0.25) {
+        const orbT = ((timeSec * 0.55 + i * 0.25) % 1);
+        const ox = lerp(952, 1206, orbT);
+        const oy = lerp(260, y, easeOutCubic(orbT));
+        paths += `<circle cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="${m.highlight ? 6 : 4}" fill="#F8DF9F" opacity="0.9"/>`;
+      }
+    });
+
+    const axOp = easeOutCubic((timeSec - 1.1) / 0.6);
+    return `
+      <div>
+        <div class="section-kicker">${escapeHtml(scene.kicker || '')}</div>
+        <div class="section-title">${escapeHtml(scene.title)}</div>
+        <div class="flow-stage">
+          <svg width="1728" height="520" viewBox="0 0 1728 520" style="position:absolute; inset:0; pointer-events:none; z-index:2;">
+            ${paths}
+          </svg>
+          <div class="flow-col-left">${leftHtml}</div>
+          <div class="flow-center-pillar">
+            <div class="flow-pillar-text">转识成智</div>
+          </div>
+          <div class="flow-col-right">${rightHtml}</div>
+        </div>
+        <div class="flow-axiom-bar" style="opacity:${axOp.toFixed(3)};">${escapeHtml(scene.axiom || '「六七因中转，五八果上圆」')}</div>
+      </div>`;
+  }
+
+  function renderScene7RomanizationFinale(scene, timeSec, cueIdx) {
+    const rows = scene.rows || [];
+    let tokenCounter = 0;
+    const totalTokens = rows.reduce((acc, r) => acc + r.length, 0);
+    const nCues = Math.max(1, (scene.cues || []).length);
+    const activeTokenStart = cueIdx >= 1 ? Math.floor(((cueIdx - 1) / Math.max(1, nCues - 1)) * totalTokens) : -1;
+
+    const rowsHtml = rows.map((row, rIdx) => {
+      const tokensHtml = row.map((tk) => {
+        const idx = tokenCounter++;
+        const prog = easeOutCubic((timeSec - 0.15 - idx * 0.06) / 0.45);
+        const isActive = (cueIdx >= 1 && idx >= activeTokenStart - 1 && idx <= activeTokenStart + 3) || (cueIdx === 0 && tk.highlight);
+        return `<div class="roman-token ${tk.highlight ? 'highlight' : ''} ${isActive ? 'active' : ''}"
+                     style="opacity:${prog.toFixed(3)}; transform:translateY(${lerp(16, 0, prog).toFixed(1)}px);">
+          <div class="roman-iast">${escapeHtml(tk.iast)}</div>
+          <div class="roman-tang-sub">${escapeHtml(tk.tang)}</div>
+        </div>`;
+      }).join('');
+      return `<div class="roman-row">${tokensHtml}</div>`;
+    }).join('');
+
+    return `
+      <div class="roman-wrap">
+        <div style="text-align:center;">
+          <div class="section-kicker">${escapeHtml(scene.kicker || '')}</div>
+          <div class="section-title">${escapeHtml(scene.title)}</div>
+        </div>
+        <div class="roman-lines">${rowsHtml}</div>
+        <div class="lineage-note" style="opacity:${easeOutCubic((timeSec - 0.9) / 0.5).toFixed(3)};">
+          ${escapeHtml(scene.lineage_note || '')}
+        </div>
+      </div>`;
+  }
+
+  function renderScene8Endcard(scene, timeSec) {
+    const op = easeOutCubic(timeSec / 0.9);
+    const rot = (timeSec * 5) % 360;
+    return `
+      <div class="endcard-wrap" style="opacity:${op.toFixed(3)};">
+        <svg width="240" height="240" viewBox="0 0 240 240" fill="none" style="position:absolute; opacity:0.22; pointer-events:none;">
+          <g transform="rotate(${rot} 120 120)">
+            <circle cx="120" cy="120" r="108" stroke="#DFB668" stroke-width="1.5" stroke-dasharray="8 8"/>
+            <circle cx="120" cy="120" r="82" stroke="#D95338" stroke-width="1.2"/>
+          </g>
+        </svg>
+        <div class="section-kicker">${escapeHtml(scene.kicker || '圆满 · 结语')}</div>
+        <div class="endcard-epigram">${escapeHtml(scene.epigram || scene.title)}</div>
+        <div class="endcard-divider"></div>
+        <div class="endcard-sources">${escapeHtml(scene.sources || '')}</div>
+      </div>`;
+  }
+
+  window.initStoryboard = function(payload) {
+    STORYBOARD = payload.storyboard;
+    MANIFEST = payload.manifest || null;
+    const theme = STORYBOARD.theme || 'tang-gold';
+    document.body.setAttribute('data-theme', theme);
+    document.getElementById('hud-series').textContent = STORYBOARD.series_label || STORYBOARD.title || 'Explainer';
+
+    const bgLayer = document.getElementById('bg-image-layer');
+    if (STORYBOARD.background_image) {
+      bgLayer.style.backgroundImage = `url('/assets/${STORYBOARD.background_image}')`;
+    } else {
+      bgLayer.style.backgroundImage = 'none';
+    }
+  };
+
+  window.renderSceneAt = function(sceneIndex, sceneTimeSec, cueIndex, subtitleText) {
+    if (!STORYBOARD) return;
+    const scenes = STORYBOARD.scenes || [];
+    const scene = scenes[sceneIndex] || scenes[0];
+    const totalScenes = scenes.length;
+    const sceneDur = (MANIFEST && MANIFEST.scenes && MANIFEST.scenes[sceneIndex])
+      ? MANIFEST.scenes[sceneIndex].duration_sec
+      : (scene.min_duration || 12.0);
+
+    // Background Ken Burns + opacity
+    const bgLayer = document.getElementById('bg-image-layer');
+    if (scene.background_image || STORYBOARD.background_image) {
+      const imgName = scene.background_image || STORYBOARD.background_image;
+      bgLayer.style.backgroundImage = `url('/assets/${imgName}')`;
+      const scale = 1.0 + 0.045 * clamp(sceneTimeSec / Math.max(1, sceneDur));
+      bgLayer.style.opacity = scene.type === 'endcard' ? '0.18' : '0.32';
+      bgLayer.style.transform = `scale(${scale.toFixed(4)})`;
+    } else {
+      bgLayer.style.opacity = '0';
+    }
+
+    drawParticles(sceneTimeSec + sceneIndex * 11.3);
+
+    // HUD top progress
+    document.getElementById('hud-chapter').textContent =
+      `${String(sceneIndex + 1).padStart(2, '0')} / ${String(totalScenes).padStart(2, '0')} · ${scene.nav_label || scene.title}`;
+    const dotsEl = document.getElementById('hud-dots');
+    dotsEl.innerHTML = scenes.map((_, idx) => {
+      const cls = idx < sceneIndex ? 'done' : (idx === sceneIndex ? 'active' : '');
+      return `<div class="hud-step-dot ${cls}"></div>`;
+    }).join('');
+
+    // Render scene content
+    const root = document.getElementById('scene-root');
+    switch (scene.type) {
+      case 'title_mantra':
+        root.innerHTML = renderScene1TitleMantra(scene, sceneTimeSec, cueIndex);
+        break;
+      case 'narrative_split':
+        root.innerHTML = renderScene2NarrativeSplit(scene, sceneTimeSec, cueIndex);
+        break;
+      case 'phrase_breakdown':
+        root.innerHTML = renderScene3PhraseBreakdown(scene, sceneTimeSec, cueIndex);
+        break;
+      case 'layered_diagram':
+        root.innerHTML = renderScene4LayeredDiagram(scene, sceneTimeSec, cueIndex);
+        break;
+      case 'focus_contrast':
+        root.innerHTML = renderScene5FocusContrast(scene, sceneTimeSec, cueIndex);
+        break;
+      case 'transform_flow':
+        root.innerHTML = renderScene6TransformFlow(scene, sceneTimeSec, cueIndex);
+        break;
+      case 'romanization_finale':
+        root.innerHTML = renderScene7RomanizationFinale(scene, sceneTimeSec, cueIndex);
+        break;
+      case 'endcard':
+      default:
+        root.innerHTML = renderScene8Endcard(scene, sceneTimeSec);
+        break;
+    }
+
+    // Subtitle bar
+    const subBar = document.getElementById('subtitle-bar');
+    if (subtitleText && subtitleText.trim()) {
+      subBar.style.display = 'block';
+      subBar.textContent = subtitleText.trim();
+    } else {
+      subBar.style.display = 'none';
+    }
+
+    // Smooth scene fade-in / fade-out envelope
+    const fadeOverlay = document.getElementById('fade-overlay');
+    const fadeInDur = 0.45;
+    const fadeOutDur = sceneIndex === totalScenes - 1 ? 1.25 : 0.45;
+    let blackAlpha = 0;
+    if (sceneTimeSec < fadeInDur) {
+      blackAlpha = 1 - easeOutCubic(sceneTimeSec / fadeInDur);
+    } else if (sceneDur > fadeOutDur && sceneTimeSec > sceneDur - fadeOutDur) {
+      blackAlpha = clamp((sceneTimeSec - (sceneDur - fadeOutDur)) / fadeOutDur);
+    }
+    fadeOverlay.style.opacity = blackAlpha.toFixed(3);
+  };
+})();
+</script>
+</body>
+</html>
